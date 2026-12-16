@@ -23,9 +23,17 @@
   h1 { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:clamp(44px,8vw,84px); line-height:1; letter-spacing:.5px; }
   .tag { font-size:clamp(18px,2.6vw,24px); font-weight:500; margin-top:14px; }
   .timeline { margin:36px auto 0; max-width:640px; display:flex; height:56px; border:2px solid var(--gold); border-radius:10px; overflow:hidden; font-weight:600; font-size:14px; letter-spacing:1px; }
-  .timeline .lit { width:28%; background:linear-gradient(90deg,#f7ecd6,#ead6ae); color:#2a1d10; display:flex; align-items:center; padding-left:16px; }
+  .timeline { height:auto; min-height:60px; }
+  .timeline .lit, .timeline .dark { display:flex; flex-direction:column; justify-content:center; line-height:1.25; padding:8px 0; }
+  .timeline .lit { width:30%; background:linear-gradient(90deg,#f7ecd6,#ead6ae); color:#2a1d10; padding-left:16px; }
   .timeline .fade { width:8%; background:linear-gradient(90deg,#ead6ae,#000); }
-  .timeline .dark { flex:1; background:#050505; display:flex; align-items:center; justify-content:flex-end; padding-right:16px; }
+  .timeline .dark { flex:1; background:#050505; align-items:flex-end; text-align:right; padding-right:16px; }
+  .timeline b { font-size:16px; letter-spacing:1px; }
+  .timeline span { font-size:10px; letter-spacing:1.5px; font-weight:600; }
+  @media (max-width:420px) { .timeline .lit { padding-left:12px; } .timeline .dark { padding-right:12px; } .timeline b { font-size:14px; } .timeline span { font-size:9px; letter-spacing:1px; } }
+  article .ph { aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 70%,#5a3a1a 0%,#1d140c 55%,#0b0b0d 100%); }
+  article .ph b { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; color:var(--cream); }
+  article .ph span { font-size:14px; color:var(--gold); letter-spacing:1px; }
   .cta { display:inline-block; margin-top:32px; padding:12px 28px; border:2px solid var(--gold); border-radius:30px; text-decoration:none; font-weight:600; color:var(--cream); }
   .cta:hover { background:rgba(232,207,159,.12); }
   section { padding:40px 0; }
@@ -103,7 +111,7 @@
   <h1>Lights Out in Five</h1>
   <p class="tag">Sleep videos that go dark after 5 minutes.</p>
   <div class="timeline" aria-label="Each video: scenery from 0:00, black screen from 5:00 to 8 hours">
-    <div class="lit">0:00 SCENERY</div><div class="fade"></div><div class="dark">5:00 → 8 HOURS · BLACK + SOUND</div>
+    <div class="lit"><b>0:00</b><span>SCENERY</span></div><div class="fade"></div><div class="dark"><b>5:00 → 8 HOURS</b><span>BLACK + SOUND</span></div>
   </div>
   <a class="cta" href="https://www.youtube.com/@LightsOutIn5">Watch on YouTube</a>
 </header>
@@ -137,6 +145,15 @@
           <h3>Blizzard Cabin</h3>
           <div class="meta">8 hours · black screen at 5:00 · wind and fire</div>
           <p>Blizzard sounds for sleeping, from a cozy log cabin bed: howling wind and snow blowing past the window, with a low fire crackling in the stone fireplace.</p>
+          <span class="soon">COMING SOON</span>
+        </div>
+      </article>
+      <article>
+        <div class="ph" role="img" aria-label="Rain and Thunder in a Car: a cozy car bed at night with rain on the windows"><b>Rain &amp; Thunder</b><span>Cozy Car</span></div>
+        <div class="body">
+          <h3>Rain and Thunder in a Car</h3>
+          <div class="meta">8 hours · black screen at 5:00 · rain and distant thunder</div>
+          <p>Rain on the roof and distant thunder, tucked up in a warm car bed with a stone cottage glowing through the rain-covered windows.</p>
           <span class="soon">COMING SOON</span>
         </div>
       </article>

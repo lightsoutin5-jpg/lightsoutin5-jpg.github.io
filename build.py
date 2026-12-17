@@ -138,6 +138,147 @@ GUIDES = [
          ("Is it loud?", "No. It's set at the same gentle level as all the channel's videos, with sudden gusts evened out."),
          ("Is there a fire too?", "Yes, a low crackling fire sits under the wind the whole night."),
        ]),
+  dict(slug="christmas-sleep-sounds",
+       title="Christmas Sleep Sounds: Fireplace and Snowy Night Ambience, Black Screen",
+       h1="Christmas sleep sounds",
+       desc="Christmas sleep sounds with a black screen: 5 minutes of a cozy Christmas fireplace or a snowy cabin, then the screen goes dark while the fire crackles for 8 hours. No Christmas music, just real sound.",
+       keywords="christmas sleep sounds, christmas ambience for sleeping, christmas fireplace for sleep, snowy night sounds, cozy christmas ambience black screen",
+       videos=["Cozy Christmas Fireplace", "Blizzard Cabin"],
+       intro=[
+         "Christmas Eve can be the hardest night of the year to fall asleep: excitement, a busy day, a house full of people. A crackling fire and snow outside the window is about as calm as Christmas gets.",
+         "These videos give you 5 minutes of a Christmas scene to settle into, then the lights go out and the screen stays black while the sound carries on all night.",
+       ],
+       body=[
+         ("Why no Christmas music?", [
+           "Most Christmas ambience videos play carols over the fire. Music is lovely while you're awake, but a melody gives your brain something to follow, and a song changing can wake you. These videos are fire and weather only, so there's nothing to listen out for.",
+         ]),
+         ("Which one to choose", [
+           "<ul><li><b>Cozy Christmas Fireplace:</b> a stone fireplace in a decorated cottage, stockings and a tree, snow falling outside. A steady, gentle crackle.</li><li><b>Blizzard Cabin:</b> a log cabin in a snowstorm, with wind outside and a low fire inside. Deeper and fuller, good if the house is noisy.</li></ul>",
+         ]),
+         ("Good for", [
+           "<ul><li>Christmas Eve, when everyone needs to get to sleep.</li><li>Guests sleeping in an unfamiliar room.</li><li>A quiet, festive background while wrapping presents. You can watch the first 5 minutes, and the sound keeps going after the lights go out.</li></ul>",
+         ]),
+       ],
+       faq=[
+         ("Can I use these after Christmas?", "Yes. After 5 minutes the screen is black, so what you hear is a fire, and that works on any winter night."),
+         ("Is there any music or bells?", "No. Only a crackling fire, and on Blizzard Cabin, wind."),
+         ("How long do they last?", "8 hours, so they won't stop in the middle of the night."),
+       ]),
+  dict(slug="cozy-ambience-for-sleeping",
+       title="Cozy Ambience for Sleeping: Cottage, Cabin and Attic Scenes, Black Screen",
+       h1="Cozy ambience for sleeping",
+       desc="Cozy ambience videos for sleeping: a cottage window in the rain, a Christmas fireplace, a log cabin in a blizzard, an attic in a thunderstorm. 5 minutes of the scene, then a black screen with real sound for 8 hours.",
+       keywords="cozy ambience for sleeping, cozy cottage ambience, cozy cabin ambience, cozy room rain ambience, cozy attic thunderstorm, cozy sleep video",
+       videos=["Rain on the Window", "Cozy Christmas Fireplace", "Blizzard Cabin", "Thunderstorm in a Cozy Attic", "Rain on a Tent"],
+       intro=[
+         "Part of what makes a sound relaxing is where you imagine yourself. Rain sounds different when you picture yourself warm in bed under a cottage window than out in the open.",
+         "Every Lights Out in Five video starts with 5 minutes of a cozy room: lamplight, blankets and the weather on the other side of the glass. That gives you the picture. Then the lights go out, the screen goes black, and you keep the feeling while the sound plays all night.",
+       ],
+       body=[
+         ("The rooms", [
+           "<ul><li><b>Cottage bedroom:</b> rain running down an old window, a lamp glowing. <i>Rain on the Window.</i></li><li><b>Christmas living room:</b> a stone fireplace, a tree and snow outside. <i>Cozy Christmas Fireplace.</i></li><li><b>Log cabin:</b> a blizzard outside, a low fire inside. <i>Blizzard Cabin.</i></li><li><b>Attic under the roof:</b> a thunderstorm over the hills, rain on an arched window, candles lit. <i>Thunderstorm in a Cozy Attic.</i></li><li><b>Tent by a lake:</b> rain drumming on canvas, a lantern glowing. <i>Rain on a Tent.</i></li></ul>",
+         ]),
+         ("Why the scene only lasts 5 minutes", [
+           "A cozy scene is the best part of an ambience video while you're awake, and the worst part once you're asleep, because it keeps lighting up the room. Five minutes is enough to settle in. After that the screen fades to black so it doesn't keep you up.",
+         ]),
+       ],
+       faq=[
+         ("Are the rooms real?", "The scenes are AI-generated and animated: rain moving on the glass, flames flickering, lightning in the clouds. The sounds are real recordings."),
+         ("Which is the coziest?", "For most people, the fire: Cozy Christmas Fireplace, or Blizzard Cabin if you like wind too. For rain lovers, Rain on the Window."),
+         ("Do the scenes come back during the night?", "Not on the 8-hour videos: once the lights go out at 5:00 the screen stays black. On the 24/7 live stream the scene comes back for 5 minutes once an hour."),
+       ]),
+  dict(slug="sleep-sounds-for-adults",
+       title="Sleep Sounds for Adults: Calm, Music-Free Sleep Videos with a Black Screen",
+       h1="Sleep sounds for adults",
+       desc="Sleep videos made for adults: no lullabies and no music, just real rain, thunder, wind or fire sounds for 8 hours, with the screen going black after 5 minutes so it won't light up the bedroom.",
+       keywords="sleep sounds for adults, sleep videos for adults, sleep music for adults no music, relaxing sounds for adults to sleep, fall asleep fast adults",
+       videos=None,
+       intro=[
+         "Search for sleep videos and a lot of what comes up is made for babies: lullabies, mobiles, bright cartoons. Adults trying to switch off after a long day want something else: a calm sound, nothing to follow, and nothing bright on the screen.",
+         "Lights Out in Five videos are made for that. Each one gives you 5 minutes of a cozy scene, then the screen fades to black and real weather or fire sounds play for 8 hours.",
+       ],
+       body=[
+         ("Made with adult sleep in mind", [
+           "<ul><li><b>No music.</b> No melody to follow, no songs changing in the night.</li><li><b>A dark screen.</b> Lots of adults fall asleep with a phone or TV on. Here the picture goes black at 5:00, so the room stays dark.</li><li><b>Steady, gentle level.</b> Thunder is softened and gusts are smoothed out, so nothing jumps out at 3 a.m.</li><li><b>8 hours long.</b> Long enough for a full night, so the room doesn't go suddenly silent.</li></ul>",
+         ]),
+         ("If your mind won't switch off", [
+           "A steady background sound gives your attention somewhere easy to rest, and covers small noises that would otherwise catch it. Pick the sound you find calmest, not the most interesting. For many people that's steady rain or a low fire.",
+         ]),
+       ],
+       faq=[
+         ("Are these suitable for children too?", "They're made for adults, but there's nothing in them except rain, thunder, wind or fire sounds and a dark screen."),
+         ("Do they help with insomnia?", "They're not a treatment. Many people find a steady sound and a dark room make it easier to relax. If sleep problems go on for weeks, it's worth talking to a doctor."),
+         ("Which sound is best?", "Steady rain suits most people. If you like a deeper sound that covers more noise, try a thunderstorm or the blizzard."),
+       ]),
+  dict(slug="sounds-to-block-out-noise-while-sleeping",
+       title="Sounds to Block Out Noise While Sleeping: Snoring, Traffic, Neighbours",
+       h1="Sounds to block out noise while sleeping",
+       desc="Natural sounds that help mask snoring, traffic and noisy neighbours at night: steady rain, deep thunder, howling wind and crackling fire, 8 hours each, with a black screen after 5 minutes.",
+       keywords="sounds to block out noise while sleeping, sounds to drown out snoring, block out traffic noise sleep, noise masking sounds for sleep, sleep sounds for noisy neighbours",
+       videos=["Thunderstorm in a Cozy Attic", "Blizzard Cabin", "Rain and Thunder in a Car", "Rain on the Window", "Rain on a Tent", "Cozy Christmas Fireplace"],
+       intro=[
+         "It's often not the noise itself that wakes you: it's the change. A car going past, a door, a partner snoring after a quiet minute. A steady background sound makes those changes stand out less, so fewer of them reach you.",
+         "That's called sound masking, and natural sounds like rain and wind are good at it because they cover a wide range of pitches without being harsh.",
+       ],
+       body=[
+         ("Which sound for which noise", [
+           "<ul><li><b>Snoring and low rumbles</b> (traffic, a neighbour's music): deeper sounds work best. Try <i>Thunderstorm in a Cozy Attic</i> or <i>Blizzard Cabin</i>.</li><li><b>Voices and TV through the wall:</b> heavier rain covers speech well. Try <i>Rain and Thunder in a Car</i> or <i>Rain on a Tent</i>.</li><li><b>Sudden small sounds</b> (doors, footsteps, a creaky house): steady rain like <i>Rain on the Window</i>.</li><li><b>A quiet house where silence feels loud:</b> a gentle fire, <i>Cozy Christmas Fireplace</i>.</li></ul>",
+         ]),
+         ("Tips", [
+           "<ul><li>Set the volume just loud enough to cover the noise, and no louder.</li><li>Put the speaker between you and the noise, e.g. near the wall or the window.</li><li>Use the full 8 hours, so the masking doesn't stop at 2 a.m. and leave you exposed.</li><li>The screen goes black at 5:00, so you can leave a TV or phone playing without the light.</li></ul>",
+         ]),
+       ],
+       faq=[
+         ("Is this the same as white noise?", "It works the same way, but with natural sounds instead of a hiss. Many people find rain or wind easier to listen to for a whole night."),
+         ("Will the thunder wake me?", "The thunder is softened so it rolls rather than cracks, and the overall level is evened out."),
+         ("Do I need headphones?", "No. A speaker or the TV works. If you share the room, sleep headphones keep it to you."),
+       ]),
+  dict(slug="fall-asleep-with-the-tv-on",
+       title="Fall Asleep with the TV On, Without the Light: Black Screen Sleep Videos",
+       h1="Fall asleep with the TV on, without the light",
+       desc="If you need the TV on to fall asleep, these videos keep the sound without the glow: 5 minutes of a calm scene, then a black screen with rain, thunder, wind or fire sounds for 8 hours.",
+       keywords="fall asleep with tv on, sleep with tv on black screen, tv sleep sounds, need tv to fall asleep, sleep timer alternative",
+       videos=None,
+       intro=[
+         "Lots of people can't fall asleep in silence and leave the TV on. The trouble is that the TV keeps flashing and changing brightness all night, and the next programme can be louder than the last.",
+         "A black screen sleep video keeps what helps (sound in the room) and removes what doesn't. You get 5 minutes of a calm scene, then the screen fades to black and stays there while the sound plays at a steady level for 8 hours.",
+       ],
+       body=[
+         ("How to set it up on a TV", [
+           "<ul><li>Open YouTube on the TV and search <b>Lights Out in Five</b>, or cast from your phone.</li><li>Pick an 8-hour video and turn the volume down low.</li><li>Leave it playing. At 5:00 the picture goes black. The TV is still on, but the screen gives off very little light.</li><li>If your TV has a <b>picture off</b> or <b>screen off</b> mode in its sound settings, you can use that too for a completely dark room.</li></ul>",
+         ]),
+         ("Why not just use a sleep timer?", [
+           "A sleep timer cuts the sound when it turns the TV off, and that sudden silence can wake you. A long video with a black screen keeps the sound going all night without the light.",
+         ]),
+       ],
+       faq=[
+         ("Does a black screen save power?", "On OLED TVs and phones, black pixels are switched off, so yes. On other TVs the backlight still uses some power, but the room stays much darker."),
+         ("Are there ads?", "Videos marked No Ads have no mid-roll ads, so nothing loud breaks in during the night."),
+         ("Is there a version that never ends?", "Yes, the 24/7 live stream. The scene comes back for 5 minutes once an hour, then it's dark again."),
+       ]),
+  dict(slug="natural-sleep-sounds-no-music",
+       title="Natural Sleep Sounds, No Music: Real Rain, Thunder, Wind and Fire Recordings",
+       h1="Natural sleep sounds, no music",
+       desc="Real recordings of rain, thunder, wind and fire for sleeping, with no music, no voices and no synthetic loops. 8 hours each, with a black screen after 5 minutes.",
+       keywords="natural sleep sounds, sleep sounds no music, nature sounds for sleeping, real rain recording for sleep, relaxing sounds without music",
+       videos=None,
+       intro=[
+         "A lot of \"sleep sounds\" online are synthetic: generated rain, or music with a little rain mixed in underneath. They can sound fine for a minute and then start to feel artificial, especially when the same few seconds repeat.",
+         "Every Lights Out in Five video uses real field recordings of weather and fire, credited in the video's description. There's no music and no voices.",
+       ],
+       body=[
+         ("How the sounds are made", [
+           "<ul><li><b>Real recordings,</b> from recordists who share their work under Creative Commons licences. Every recording is credited.</li><li><b>Two or more recordings blended</b> in each video, so the sound is fuller and doesn't repeat in an obvious pattern.</li><li><b>Evened out for sleep:</b> sharp thunder cracks and sudden gusts are softened, and the level is kept steady all night.</li><li><b>Long, smooth loops:</b> recordings are joined with gentle crossfades so you never hear a join.</li></ul>",
+         ]),
+         ("The sounds", [
+           "Rain on a window, heavy rain and thunder on a car roof, a thunderstorm over an attic, rain drumming on a tent, a blizzard outside a log cabin and a crackling fireplace.",
+         ]),
+       ],
+       faq=[
+         ("Why no music?", "Music gives your mind something to follow and can wake you when it changes. Natural sound is steady and has nothing to follow."),
+         ("Are the pictures real too?", "The 5-minute scenes are AI-generated animations. The sounds are real recordings."),
+         ("Where can I see who recorded the sounds?", "In each video's description on YouTube, at the bottom."),
+       ]),
 ]
 
 # ---------- page template ----------
@@ -254,4 +395,9 @@ llms = open(os.path.join(HERE, "llms.txt"), encoding="utf-8").read()
 block = "## Guides\n" + "".join(f"- {g['h1'][0].upper() + g['h1'][1:]}: {g['desc']} {SITE}{g['slug']}/\n" for g in GUIDES)
 llms = re.sub(r"## Guides\n(?:- .*\n)*", "", llms).rstrip("\n") + "\n\n" + block
 open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms)
+# homepage "Sleep sound guides" links, kept in step with GUIDES
+idx = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+links = "".join(f'      <a href="{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>\n' for g in GUIDES)
+idx = re.sub(r'(<div class="guides">\n).*?(    </div>)', lambda m: m.group(1) + links + m.group(2), idx, count=1, flags=re.S)
+open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(idx)
 print("built", len(GUIDES), "guides:", ", ".join(g["slug"] for g in GUIDES))

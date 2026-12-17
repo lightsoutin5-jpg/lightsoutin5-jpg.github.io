@@ -2,12 +2,32 @@
   "_how_to": "Add a product: copy one entry, change name/why/link/category. Picture, in order of preference: 'embed_html' = image or Text+Image code exactly as an Amazon Associates tool (SiteStripe on desktop, Associates Central) gives it; 'image' = an image URL from Amazon's tools or your own photo in img/gear/. 'icon' (blanket, headphones, mask, speaker, light, pillow) is used when neither is set. Then run python3 build.py. Optional: 'bullets' (2-3 short lines), 'badge' (e.g. OUR PICK).",
   "categories": [
     {
+      "id": "listen",
+      "name": "Listen in bed",
+      "intro": ""
+    },
+    {
       "id": "comfort",
       "name": "Get cozy",
       "intro": ""
     }
   ],
   "products": [
+    {
+      "name": "Bluetooth Sleep Headphones Eye Mask, Black",
+      "why": "Hear the rain or the fire right by your ears without disturbing anyone, and block out the light at the same time.",
+      "bullets": [
+        "Bluetooth, with buttons on the side",
+        "Thin speakers, comfy for side sleepers",
+        "Blackout eye mask in one"
+      ],
+      "link": "https://www.amazon.com/Headphones-Bluetooth-LC-dolida-Sleeping-ICY-Feeling/dp/B09PVF11QV?th=1&linkCode=ll2&tag=myagentslab-20&linkId=0b93a34e54a47482e975b41fbdb550ed&language=en_US&ref_=as_li_ss_tl",
+      "category": "listen",
+      "icon": "headphones",
+      "badge": "BEST FOR SHARED ROOMS",
+      "image": "../img/gear/sleep-headphones-mask.jpg",
+      "image_caption": "Illustration of this style. See the real product on Amazon."
+    },
     {
       "name": "Fluffy Bubble Faux Fur Throw, Cream White",
       "why": "The softest way to match the cottage and cabin scenes: a plush throw for the bed or sofa.",

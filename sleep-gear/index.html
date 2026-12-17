@@ -75,7 +75,7 @@
   .chips { display:flex; gap:8px; flex-wrap:wrap; }
   .chip { background:none; border:1px solid #3a3226; color:var(--cream); border-radius:20px; padding:8px 16px; font:500 14px Montserrat,sans-serif; cursor:pointer; }
   .chip.on, .chip:hover { background:var(--gold); color:#1a120a; border-color:var(--gold); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,340px)); gap:26px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:26px; }
   .prod { background:var(--card); border:1px solid #2a241b; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, border-color .2s, box-shadow .2s; }
   .prod:hover { transform:translateY(-4px); border-color:var(--gold); box-shadow:0 14px 40px rgba(0,0,0,.5); }
   .prod .img { position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; background:#1d1810; overflow:hidden; }

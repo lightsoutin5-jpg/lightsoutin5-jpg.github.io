@@ -6,7 +6,9 @@
 index.html is the source of truth for videos: each <article> card has an <h3> title and either a
 "Watch on YouTube" link (live) or COMING SOON. The VideoObject data for live videos comes from
 index.html's JSON-LD (matched by YouTube URL). Run this after every change to index.html, then commit.
-Writes: <guide-slug>/index.html for each guide, sitemap.xml, and the Guides block in llms.txt.
+Writes: <guide-slug>/index.html for each guide, sitemap.xml, the Guides block in llms.txt, the homepage guide links,
+img/pins/<video>.jpg (1000x1500 Pinterest images, via node pins/render_pins.js) and feed.xml (live videos, linking to YouTube).
+Commit with `git add -A` so new pin images are included.
 """
 import html, json, os, re, datetime
 
@@ -400,4 +402,48 @@ idx = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 links = "".join(f'      <a href="{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>\n' for g in GUIDES)
 idx = re.sub(r'(<div class="guides">\n).*?(    </div>)', lambda m: m.group(1) + links + m.group(2), idx, count=1, flags=re.S)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(idx)
+# ---------- Pinterest: a tall pin image per video, and feed.xml (live videos only, linking to YouTube) ----------
+import subprocess, email.utils
+os.makedirs(os.path.join(HERE, "img", "pins"), exist_ok=True)
+jobs = []
+for v in videos:
+    v["pin"] = "img/pins/" + os.path.splitext(os.path.basename(v["img"]))[0] + ".jpg"
+    src_img, out = os.path.join(HERE, v["img"]), os.path.join(HERE, v["pin"])
+    if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src_img):
+        sound = v["meta"].split("·")[-1].strip()
+        jobs.append(dict(img=src_img, out=out, title=v["title"], kick="SLEEP SOUNDS · BLACK SCREEN",
+                         sub=f"8 hours of {sound} · no music"))
+if jobs:
+    jf = os.path.join(HERE, "pins", ".jobs.json"); json.dump(jobs, open(jf, "w"))
+    subprocess.run(["node", os.path.join(HERE, "pins", "render_pins.js"), jf], check=True); os.remove(jf)
+
+def rfc822(iso):
+    try: return email.utils.format_datetime(datetime.datetime.fromisoformat(iso))
+    except Exception: return email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
+items = []
+for v in videos:
+    if not v["url"]: continue          # coming soon: no pin until it's public on YouTube
+    vo = vobj.get(v["url"], {})
+    name = vo.get("name", v["title"] + " | Lights Out in Five")
+    desc = (f"{v['blurb']} Five minutes of a cozy scene, then the screen fades to black while the sound plays for 8 hours. "
+            "Real recordings, no music. Watch the full video on YouTube.")
+    pin = SITE + v["pin"]
+    items.append((vo.get("uploadDate", ""), f"""  <item>
+    <title>{html.escape(name)}</title>
+    <link>{html.escape(v["url"])}</link>
+    <guid isPermaLink="false">{html.escape(v["url"])}</guid>
+    <pubDate>{rfc822(vo.get("uploadDate", ""))}</pubDate>
+    <description><![CDATA[<img src="{pin}" alt="{html.escape(v['alt'])}"><p>{html.escape(desc)}</p>]]></description>
+    <enclosure url="{pin}" type="image/jpeg" length="{os.path.getsize(os.path.join(HERE, v['pin']))}"/>
+    <media:content url="{pin}" medium="image" type="image/jpeg" width="1000" height="1500"/>
+  </item>
+"""))
+items.sort(key=lambda x: x[0], reverse=True)
+open(os.path.join(HERE, "feed.xml"), "w", encoding="utf-8").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+    f'  <title>Lights Out in Five: sleep sounds with a black screen</title>\n  <link>{YT}</link>\n'
+    f'  <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>\n'
+    '  <description>8-hour sleep videos: 5 minutes of a cozy scene, then the lights go out while real rain, thunder, wind or fire sounds play all night.</description>\n'
+    f'  <language>en</language>\n  <lastBuildDate>{email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))}</lastBuildDate>\n'
+    + "".join(i for _, i in items) + "</channel>\n</rss>\n")
 print("built", len(GUIDES), "guides:", ", ".join(g["slug"] for g in GUIDES))

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;height:1500px;overflow:hidden;background:#0b0907;font-family:Montserrat,sans-serif;color:#f3e7d3;position:relative}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(38px) brightness(.38) saturate(1.2)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(to bottom,rgba(0,0,0,0),#000 85%)}
+.top{position:absolute;top:84px;left:0;right:0;text-align:center}
+.kick{font-size:26px;letter-spacing:7px;font-weight:600;color:#e5b964}
+h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:104px;line-height:.98;margin:26px 60px 0;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.sub{font-size:30px;margin-top:22px;color:#f3e7d3;opacity:.92}
+.shot{position:absolute;left:30px;top:500px;width:940px;height:529px;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 20px 60px rgba(0,0,0,.7);border:2px solid rgba(229,185,100,.55)}
+.tag{position:absolute;top:1100px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:46px;font-style:italic;font-weight:600}
+.cta{position:absolute;top:1230px;left:50%;transform:translateX(-50%);background:#e5b964;color:#1a120a;font-weight:700;font-size:30px;padding:22px 46px;border-radius:44px;white-space:nowrap}
+.foot{position:absolute;bottom:62px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:4px;font-weight:600;color:#e5b964}
+</style></head><body>
+<div class="bg" id="bg"></div><div class="fade"></div>
+<div class="top"><div class="kick" id="kick"></div><h1 id="t"></h1><div class="sub" id="s"></div></div>
+<div class="shot" id="shot"></div>
+<div class="tag">Five minutes to settle in. Then the lights go out.</div>
+<div class="cta">▶ Watch the full 8 hours</div>
+<div class="foot">LIGHTS OUT IN FIVE · YOUTUBE</div>
+<script>
+const q=new URLSearchParams(location.search);
+for(const [id,k] of [['kick','kick'],['t','title'],['s','sub']]) document.getElementById(id).textContent=q.get(k);
+const im=`url("${q.get('img')}")`; document.getElementById('bg').style.backgroundImage=im; document.getElementById('shot').style.backgroundImage=im;
+</script></body></html>

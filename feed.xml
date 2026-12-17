@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Lights Out in Five: sleep sounds with a black screen</title>
+  <link>https://www.youtube.com/@LightsOutIn5</link>
+  <atom:link href="https://lightsoutin5-jpg.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>8-hour sleep videos: 5 minutes of a cozy scene, then the lights go out while real rain, thunder, wind or fire sounds play all night.</description>
+  <language>en</language>
+  <lastBuildDate>Thu, 17 Dec 2026 21:23:03 +0000</lastBuildDate>
+  <item>
+    <title>Cozy Christmas Fireplace on a Snowy Night | Lights Out in 5 Minutes | 8 Hours</title>
+    <link>https://www.youtube.com/watch?v=GZ12IZj94ac</link>
+    <guid isPermaLink="false">https://www.youtube.com/watch?v=GZ12IZj94ac</guid>
+    <pubDate>Wed, 16 Dec 2026 19:00:35 -0500</pubDate>
+    <description><![CDATA[<img src="https://lightsoutin5-jpg.github.io/img/pins/christmas-fireplace.jpg" alt="Crackling Fireplace: a cozy Christmas cottage with a stone fireplace, stockings, a tree and snow outside the window"><p>Real crackling fireplace sounds in a cozy Christmas cottage on a snowy night, with stockings on the mantel and the tree lit beside the window. Five minutes of a cozy scene, then the screen fades to black while the sound plays for 8 hours. Real recordings, no music. Watch the full video on YouTube.</p>]]></description>
+    <enclosure url="https://lightsoutin5-jpg.github.io/img/pins/christmas-fireplace.jpg" type="image/jpeg" length="211548"/>
+    <media:content url="https://lightsoutin5-jpg.github.io/img/pins/christmas-fireplace.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Rain on the Window for Sleep | Lights Out in 5 Minutes | Black Screen 8 Hours</title>
+    <link>https://www.youtube.com/watch?v=dI_NCv4TLhk</link>
+    <guid isPermaLink="false">https://www.youtube.com/watch?v=dI_NCv4TLhk</guid>
+    <pubDate>Tue, 15 Dec 2026 21:30:00 -0500</pubDate>
+    <description><![CDATA[<img src="https://lightsoutin5-jpg.github.io/img/pins/rain-on-the-window.jpg" alt="Rain on the Window: a softly lit cottage bedroom with rain running down the window at night"><p>Real rain on the window of a cozy cottage bedroom. After 5 minutes the lights go out and the screen fades to black, then 8 hours of steady rain sounds for sleeping. Five minutes of a cozy scene, then the screen fades to black while the sound plays for 8 hours. Real recordings, no music. Watch the full video on YouTube.</p>]]></description>
+    <enclosure url="https://lightsoutin5-jpg.github.io/img/pins/rain-on-the-window.jpg" type="image/jpeg" length="194670"/>
+    <media:content url="https://lightsoutin5-jpg.github.io/img/pins/rain-on-the-window.jpg" medium="image" type="image/jpeg" width="1000" height="1500"/>
+  </item>
+</channel>
+</rss>

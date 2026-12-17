@@ -399,7 +399,7 @@ llms = re.sub(r"## Guides\n(?:- .*\n)*", "", llms).rstrip("\n") + "\n\n" + block
 open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms)
 # homepage "Sleep sound guides" links, kept in step with GUIDES
 idx = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
-links = "".join(f'      <a href="{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>\n' for g in GUIDES)
+links = '      <a href="sleep-gear/">Sleep gear</a>\n' + "".join(f'      <a href="{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>\n' for g in GUIDES)
 idx = re.sub(r'(<div class="guides">\n).*?(    </div>)', lambda m: m.group(1) + links + m.group(2), idx, count=1, flags=re.S)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(idx)
 # ---------- one page per live video (Pinterest pins link here; the video plays embedded, with a YouTube button) ----------
@@ -468,6 +468,90 @@ open(os.path.join(HERE, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n"
               for u in urls + [SITE + "videos/" + vslug(v) + "/" for v in live_videos]) + "</urlset>\n")
+
+# ---------- sleep gear page (Amazon affiliate links from products.json) ----------
+ICONS = {
+ "blanket": '<path d="M10 22h44v26a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M10 32h44M10 42h44"/>',
+ "headphones": '<path d="M12 38v-6a20 20 0 0 1 40 0v6"/><rect x="10" y="38" width="10" height="14" rx="3"/><rect x="44" y="38" width="10" height="14" rx="3"/>',
+ "mask": '<path d="M8 28c8-6 40-6 48 0v8c-4 8-16 8-24 2-8 6-20 6-24-2z"/>',
+ "speaker": '<rect x="18" y="10" width="28" height="44" rx="5"/><circle cx="32" cy="38" r="8"/><circle cx="32" cy="20" r="3"/>',
+ "light": '<path d="M20 30h24l-6-16H26z"/><path d="M32 30v16M22 50h20"/>',
+ "pillow": '<path d="M10 24c8-6 36-6 44 0v16c-8 6-36 6-44 0z"/>',
+}
+def gear_page():
+    pj = json.load(open(os.path.join(HERE, "products.json"), encoding="utf-8"))
+    url = SITE + "sleep-gear/"
+    secs = ""
+    items = []
+    for c in pj["categories"]:
+        ps = [p for p in pj["products"] if p["category"] == c["id"]]
+        if not ps: continue
+        cards = ""
+        for p in ps:
+            pic = (f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
+                   else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS.get(p.get("icon"), ICONS["pillow"])}</svg>')
+            cards += f'''      <div class="gear">
+        <div class="pic">{pic}</div>
+        <h3>{html.escape(p["name"])}</h3>
+        <p>{html.escape(p["why"])}</p>
+        <a class="watch" href="{html.escape(p["link"])}" rel="sponsored nofollow noopener" target="_blank">See price on Amazon →</a>
+      </div>
+'''
+            items.append({"@type": "ListItem", "position": len(items) + 1, "name": p["name"], "url": p["link"]})
+        secs += f'<section><h2>{html.escape(c["name"])}</h2><p>{html.escape(c["intro"])}</p><div class="gears">\n{cards}    </div></section>\n'
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": "Sleep gear for falling asleep to sleep sounds",
+              "isPartOf": {"@id": SITE + "#website"}, "inLanguage": "en"},
+             {"@type": "ItemList", "name": "Recommended sleep gear", "itemListElement": items}]
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Gear for Sleep Sounds: Blankets, Headphones and More | Lights Out in Five</title>
+<meta name="description" content="The things that make a sleep-sounds night better: cozy blankets, sleep headphones, masks and bedside speakers, picked by Lights Out in Five.">
+<link rel="canonical" href="{url}">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}
+  .disclose {{ font-size:13px; color:var(--muted); margin-top:14px; }}
+  .gears {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:16px; }}
+  .gear {{ border:1px solid rgba(229,185,100,.4); border-radius:14px; padding:20px; background:rgba(255,255,255,.03); }}
+  .gear .pic {{ height:160px; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }}
+  .gear .pic img {{ max-height:150px; max-width:100%; }}
+  .gear svg {{ width:84px; height:84px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }}
+  .gear h3 {{ margin:0 0 6px; }} .gear p {{ font-size:15px; }}
+</style>
+<script type="application/ld+json">
+{json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)}
+</script>
+</head>
+<body>
+<div class="wrap crumbs"><a href="../">Lights Out in Five</a> › Sleep gear</div>
+<header class="wrap g">
+  <h1>Sleep gear</h1>
+  <div class="lead"><p>A good sleep sound does most of the work. These are a few things that help with the rest: something warm to curl up in, and ways to hear the rain without waking anyone else.</p></div>
+  <p class="disclose">As an Amazon Associate I earn from qualifying purchases. It doesn't cost you anything extra.</p>
+</header>
+<main class="wrap">
+{secs}  <section>
+    <h2>Then press play</h2>
+    <div class="guides"><a href="../black-screen-sleep-videos/">Black screen sleep videos</a> <a href="../sounds-to-block-out-noise-while-sleeping/">Sounds to block out noise</a> <a href="../cozy-ambience-for-sleeping/">Cozy ambience for sleeping</a></div>
+    <a class="cta" href="{YT}">All videos on YouTube</a>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../">Lights Out in Five</a> · <a href="{YT}">youtube.com/@LightsOutIn5</a><br>
+  Product links are Amazon affiliate links. Prices and availability are shown on Amazon.
+</footer>
+</body>
+</html>
+'''
+if os.path.exists(os.path.join(HERE, "products.json")):
+    os.makedirs(os.path.join(HERE, "sleep-gear"), exist_ok=True)
+    open(os.path.join(HERE, "sleep-gear", "index.html"), "w", encoding="utf-8").write(gear_page())
+    sm = open(os.path.join(HERE, "sitemap.xml")).read()
+    if "sleep-gear/" not in sm:
+        sm = sm.replace("</urlset>", f"  <url><loc>{SITE}sleep-gear/</loc><lastmod>{today}</lastmod></url>\n</urlset>")
+        open(os.path.join(HERE, "sitemap.xml"), "w").write(sm)
 
 # ---------- Pinterest: a tall pin image per video, and feed.xml (live videos only, linking to each video page, which embeds the YouTube video) ----------
 import subprocess, email.utils

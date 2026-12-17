@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Gear for Sleep Sounds: Blankets, Headphones and More | Lights Out in Five</title>
+<meta name="description" content="The things that make a sleep-sounds night better: cozy blankets, sleep headphones, masks and bedside speakers, picked by Lights Out in Five.">
+<link rel="canonical" href="https://lightsoutin5-jpg.github.io/sleep-gear/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f6ead2; --gold:#e8cf9f; --ink:#0b0b0d; --muted:#b9ab92; --card:#15120e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--ink); color:var(--cream); font-family:'Montserrat',system-ui,sans-serif; line-height:1.6; }
+  a { color:var(--gold); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 40px; text-align:center; }
+  h1 { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:clamp(44px,8vw,84px); line-height:1; letter-spacing:.5px; }
+  .tag { font-size:clamp(18px,2.6vw,24px); font-weight:500; margin-top:14px; }
+  .timeline { margin:36px auto 0; max-width:640px; display:flex; height:56px; border:2px solid var(--gold); border-radius:10px; overflow:hidden; font-weight:600; font-size:14px; letter-spacing:1px; }
+  .timeline { height:auto; min-height:60px; }
+  .timeline .lit, .timeline .dark { display:flex; flex-direction:column; justify-content:center; line-height:1.25; padding:8px 0; }
+  .timeline .lit { width:30%; background:linear-gradient(90deg,#f7ecd6,#ead6ae); color:#2a1d10; padding-left:16px; }
+  .timeline .fade { width:8%; background:linear-gradient(90deg,#ead6ae,#000); }
+  .timeline .dark { flex:1; background:#050505; align-items:flex-end; text-align:right; padding-right:16px; }
+  .timeline b { font-size:16px; letter-spacing:1px; }
+  .timeline span { font-size:10px; letter-spacing:1.5px; font-weight:600; }
+  @media (max-width:420px) { .timeline .lit { padding-left:12px; } .timeline .dark { padding-right:12px; } .timeline b { font-size:14px; } .timeline span { font-size:9px; letter-spacing:1px; } }
+  article .ph { aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 70%,#5a3a1a 0%,#1d140c 55%,#0b0b0d 100%); }
+  article .ph b { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; color:var(--cream); }
+  article .ph span { font-size:14px; color:var(--gold); letter-spacing:1px; }
+  .cta { display:inline-block; margin-top:32px; padding:12px 28px; border:2px solid var(--gold); border-radius:30px; text-decoration:none; font-weight:600; color:var(--cream); }
+  .cta:hover { background:rgba(232,207,159,.12); }
+  section { padding:40px 0; }
+  h2 { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:700; margin-bottom:18px; }
+  .how { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+  .how div { background:var(--card); border:1px solid #2a241b; border-radius:12px; padding:20px; }
+  .how b { display:block; color:var(--gold); font-size:15px; letter-spacing:1px; margin-bottom:6px; }
+  .videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  article { background:var(--card); border:1px solid #2a241b; border-radius:14px; overflow:hidden; }
+  article img { width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:cover; }
+  article .body { padding:18px 20px 22px; }
+  article h3 { font-size:20px; font-weight:600; margin-bottom:6px; }
+  article .meta { color:var(--muted); font-size:14px; margin-bottom:10px; }
+  article p { font-size:15px; }
+  article .soon { display:inline-block; margin-top:12px; font-size:13px; font-weight:600; letter-spacing:1px; color:var(--muted); }
+  article a.watch { display:inline-block; margin-top:12px; font-weight:600; }
+  .faq dt { font-weight:600; margin-top:18px; }
+  .faq dd { color:#e4d8c0; }
+  .guides { display:flex; flex-wrap:wrap; gap:10px; } .guides a { border:1px solid var(--gold); border-radius:20px; padding:6px 14px; text-decoration:none; font-size:14px; }
+  footer { padding:48px 0 64px; text-align:center; color:var(--muted); font-size:14px; }
+
+  .crumbs { font-size:14px; color:var(--muted); padding-top:28px; } .crumbs a { color:var(--muted); }
+  header.g { padding:28px 24px 8px; text-align:left; } header.g h1 { font-size:clamp(38px,6vw,64px); }
+  .lead p { font-size:18px; margin-top:14px; max-width:760px; }
+  .prose p, .prose li { font-size:16px; max-width:760px; } .prose ul { margin:10px 0 0 22px; } .prose li { margin-top:8px; }
+  .guides { display:flex; flex-wrap:wrap; gap:10px; } .guides a { border:1px solid var(--gold); border-radius:20px; padding:6px 14px; text-decoration:none; font-size:14px; }
+
+  .disclose { font-size:13px; color:var(--muted); margin-top:14px; }
+  .gears { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:16px; }
+  .gear { border:1px solid rgba(229,185,100,.4); border-radius:14px; padding:20px; background:rgba(255,255,255,.03); }
+  .gear .pic { height:160px; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }
+  .gear .pic img { max-height:150px; max-width:100%; }
+  .gear svg { width:84px; height:84px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+  .gear h3 { margin:0 0 6px; } .gear p { font-size:15px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://lightsoutin5-jpg.github.io/sleep-gear/",
+   "url": "https://lightsoutin5-jpg.github.io/sleep-gear/",
+   "name": "Sleep gear for falling asleep to sleep sounds",
+   "isPartOf": {
+    "@id": "https://lightsoutin5-jpg.github.io/#website"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "ItemList",
+   "name": "Recommended sleep gear",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Fuzzy bubble blanket",
+     "url": "https://link.amazon/B02K46n8Q"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="wrap crumbs"><a href="../">Lights Out in Five</a> › Sleep gear</div>
+<header class="wrap g">
+  <h1>Sleep gear</h1>
+  <div class="lead"><p>A good sleep sound does most of the work. These are a few things that help with the rest: something warm to curl up in, and ways to hear the rain without waking anyone else.</p></div>
+  <p class="disclose">As an Amazon Associate I earn from qualifying purchases. It doesn't cost you anything extra.</p>
+</header>
+<main class="wrap">
+<section><h2>Get cozy</h2><p>The scene on screen is warm and soft for a reason. Make the bed match it.</p><div class="gears">
+      <div class="gear">
+        <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h44v26a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M10 32h44M10 42h44"/></svg></div>
+        <h3>Fuzzy bubble blanket</h3>
+        <p>A soft, fluffy throw for the bed or sofa: the closest thing to the blankets in the cottage and cabin scenes.</p>
+        <a class="watch" href="https://link.amazon/B02K46n8Q" rel="sponsored nofollow noopener" target="_blank">See price on Amazon →</a>
+      </div>
+    </div></section>
+  <section>
+    <h2>Then press play</h2>
+    <div class="guides"><a href="../black-screen-sleep-videos/">Black screen sleep videos</a> <a href="../sounds-to-block-out-noise-while-sleeping/">Sounds to block out noise</a> <a href="../cozy-ambience-for-sleeping/">Cozy ambience for sleeping</a></div>
+    <a class="cta" href="https://www.youtube.com/@LightsOutIn5">All videos on YouTube</a>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../">Lights Out in Five</a> · <a href="https://www.youtube.com/@LightsOutIn5">youtube.com/@LightsOutIn5</a><br>
+  Product links are Amazon affiliate links. Prices and availability are shown on Amazon.
+</footer>
+</body>
+</html>

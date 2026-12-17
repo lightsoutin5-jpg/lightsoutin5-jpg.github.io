@@ -1,0 +1,16 @@
+{
+  "_how_to": "Add a product: copy one entry, change name/why/link/category. 'image' is optional (Amazon SiteStripe image URL only). 'icon' is one of: blanket, headphones, mask, speaker, light, pillow. Then run python3 build.py.",
+  "categories": [
+    {"id": "comfort", "name": "Get cozy", "intro": "The scene on screen is warm and soft for a reason. Make the bed match it."}
+  ],
+  "products": [
+    {
+      "name": "Fuzzy bubble blanket",
+      "why": "A soft, fluffy throw for the bed or sofa: the closest thing to the blankets in the cottage and cabin scenes.",
+      "link": "https://link.amazon/B02K46n8Q",
+      "category": "comfort",
+      "icon": "blanket",
+      "image": ""
+    }
+  ]
+}

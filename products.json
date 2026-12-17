@@ -10,6 +10,11 @@
       "id": "comfort",
       "name": "Get cozy",
       "intro": ""
+    },
+    {
+      "id": "light",
+      "name": "Soft light",
+      "intro": ""
     }
   ],
   "products": [
@@ -42,6 +47,21 @@
         "Smooth plush on the reverse",
         "50\" × 60\" throw size"
       ]
+    },
+    {
+      "name": "Himalayan Salt Lamp with Touch Dimmer",
+      "why": "A soft amber glow for the minutes before lights out, the same warm light as the lamps in the scenes.",
+      "bullets": [
+        "Natural pink salt crystal, 5–7 lbs",
+        "Touch dimmer, low to bright",
+        "Sturdy wooden base"
+      ],
+      "link": "https://www.amazon.com/Himalayan-Glow-1001-Table-Lamps/dp/B002LZUE76?linkCode=ll2&tag=myagentslab-20&linkId=e873af1fde6652415e9380495cb681c5&language=en_US&ref_=as_li_ss_tl",
+      "category": "light",
+      "icon": "light",
+      "badge": "WARM GLOW",
+      "image": "../img/gear/salt-lamp.jpg",
+      "image_caption": "Illustration of this style. See the real product on Amazon."
     }
   ]
 }

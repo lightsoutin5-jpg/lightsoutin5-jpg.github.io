@@ -58,8 +58,9 @@
   .disclose { font-size:13px; color:var(--muted); margin-top:14px; }
   .gears { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:16px; }
   .gear { border:1px solid rgba(229,185,100,.4); border-radius:14px; padding:20px; background:rgba(255,255,255,.03); }
-  .gear .pic { height:160px; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }
-  .gear .pic img { max-height:150px; max-width:100%; }
+  .gear .pic { height:240px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }
+  .gear .pic img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+  .gear .cap { font-size:12px; color:var(--muted); margin:-8px 0 12px; }
   .gear svg { width:84px; height:84px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
   .gear h3 { margin:0 0 6px; } .gear p { font-size:15px; }
 </style>
@@ -103,7 +104,7 @@
 <main class="wrap">
 <section><h2>Get cozy</h2><p>The scene on screen is warm and soft for a reason. Make the bed match it.</p><div class="gears">
       <div class="gear">
-        <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h44v26a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M10 32h44M10 42h44"/></svg></div>
+        <div class="pic"><img src="../img/gear/fluffy-bubble-blanket.jpg" alt="Fluffy bubble blanket, cream white" loading="lazy"></div><div class="cap">Illustration of this style of blanket. See the real product on Amazon.</div>
         <h3>Fluffy bubble blanket, cream white</h3>
         <p>A soft, fluffy 50&quot; × 60&quot; throw for the bed or sofa: the closest thing to the blankets in the cottage and cabin scenes.</p>
         <a class="watch" href="https://www.amazon.com/Blanket-Fuzzy-Bubble-Blanket-Fluffy-Living/dp/B0D9VDW7N8?th=1&amp;linkCode=ll2&amp;tag=myagentslab-20&amp;linkId=dff2a836c430876738319a6250b691a3&amp;language=en_US&amp;ref_=as_li_ss_tl" rel="sponsored nofollow noopener" target="_blank">See price on Amazon →</a>

@@ -492,7 +492,7 @@ def gear_page():
                    f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
                    else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS.get(p.get("icon"), ICONS["pillow"])}</svg>')
             cards += f'''      <div class="gear">
-        <div class="pic">{pic}</div>
+        <div class="pic">{pic}</div>{f'<div class="cap">{html.escape(p["image_caption"])}</div>' if p.get("image_caption") else ""}
         <h3>{html.escape(p["name"])}</h3>
         <p>{html.escape(p["why"])}</p>
         <a class="watch" href="{html.escape(p["link"])}" rel="sponsored nofollow noopener" target="_blank">See price on Amazon →</a>
@@ -516,8 +516,9 @@ def gear_page():
   .disclose {{ font-size:13px; color:var(--muted); margin-top:14px; }}
   .gears {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:16px; }}
   .gear {{ border:1px solid rgba(229,185,100,.4); border-radius:14px; padding:20px; background:rgba(255,255,255,.03); }}
-  .gear .pic {{ height:160px; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }}
-  .gear .pic img {{ max-height:150px; max-width:100%; }}
+  .gear .pic {{ height:240px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }}
+  .gear .pic img {{ width:100%; height:100%; object-fit:cover; border-radius:10px; }}
+  .gear .cap {{ font-size:12px; color:var(--muted); margin:-8px 0 12px; }}
   .gear svg {{ width:84px; height:84px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }}
   .gear h3 {{ margin:0 0 6px; }} .gear p {{ font-size:15px; }}
 </style>

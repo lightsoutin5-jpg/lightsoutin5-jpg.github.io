@@ -481,26 +481,33 @@ ICONS = {
 def gear_page():
     pj = json.load(open(os.path.join(HERE, "products.json"), encoding="utf-8"))
     url = SITE + "sleep-gear/"
-    secs = ""
-    items = []
-    for c in pj["categories"]:
-        ps = [p for p in pj["products"] if p["category"] == c["id"]]
-        if not ps: continue
-        cards = ""
-        for p in ps:
-            pic = (p["embed_html"] if p.get("embed_html") else  # image code copied as-is from an Amazon Associates tool
-                   f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
-                   else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS.get(p.get("icon"), ICONS["pillow"])}</svg>')
-            cards += f'''      <div class="gear">
-        <div class="pic">{pic}</div>{f'<div class="cap">{html.escape(p["image_caption"])}</div>' if p.get("image_caption") else ""}
-        <h3>{html.escape(p["name"])}</h3>
-        <p>{html.escape(p["why"])}</p>
-        <a class="watch" href="{html.escape(p["link"])}" rel="sponsored nofollow noopener" target="_blank">See price on Amazon →</a>
+    cats = [c for c in pj["categories"] if any(p["category"] == c["id"] for p in pj["products"])]
+    cname = {c["id"]: c["name"] for c in pj["categories"]}
+    chips = '<button class="chip on" data-c="all">All</button>' + "".join(
+        f'<button class="chip" data-c="{c["id"]}">{html.escape(c["name"])}</button>' for c in cats)
+    cards, items = "", []
+    for p in pj["products"]:
+        pic = (p["embed_html"] if p.get("embed_html") else
+               f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
+               else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS.get(p.get("icon"), ICONS["pillow"])}</svg>')
+        badge = f'<span class="badge">{html.escape(p["badge"])}</span>' if p.get("badge") else ""
+        bullets = "".join(f"<li>{html.escape(b)}</li>" for b in p.get("bullets", []))
+        cap = f'<div class="cap">{html.escape(p["image_caption"])}</div>' if p.get("image_caption") else ""
+        cards += f'''      <div class="prod" data-c="{p["category"]}">
+        <a class="img" href="{html.escape(p["link"])}" rel="sponsored nofollow noopener" target="_blank">{pic}{badge}</a>
+        <div class="info">
+          <div class="cat">{html.escape(cname.get(p["category"], ""))}</div>
+          <h3>{html.escape(p["name"])}</h3>
+          <p>{html.escape(p["why"])}</p>
+          <ul>{bullets}</ul>
+          <a class="buy" href="{html.escape(p["link"])}" rel="sponsored nofollow noopener" target="_blank">View on Amazon</a>
+          <div class="fine">Price and delivery shown on Amazon</div>
+          {cap}
+        </div>
       </div>
 '''
-            items.append({"@type": "ListItem", "position": len(items) + 1, "name": p["name"], "url": p["link"]})
-        secs += f'<section><h2>{html.escape(c["name"])}</h2><p>{html.escape(c["intro"])}</p><div class="gears">\n{cards}    </div></section>\n'
-    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": "Sleep gear for falling asleep to sleep sounds",
+        items.append({"@type": "ListItem", "position": len(items) + 1, "name": p["name"], "url": p["link"]})
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": "The Lights Out Shop: sleep gear for sleep sounds",
               "isPartOf": {"@id": SITE + "#website"}, "inLanguage": "en"},
              {"@type": "ItemList", "name": "Recommended sleep gear", "itemListElement": items}]
     return f'''<!DOCTYPE html>
@@ -508,45 +515,96 @@ def gear_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sleep Gear for Sleep Sounds: Blankets, Headphones and More | Lights Out in Five</title>
-<meta name="description" content="The things that make a sleep-sounds night better: cozy blankets, sleep headphones, masks and bedside speakers, picked by Lights Out in Five.">
+<title>The Lights Out Shop: Sleep Gear for Sleep Sounds | Lights Out in Five</title>
+<meta name="description" content="Cozy blankets, sleep headphones and more, picked to go with Lights Out in Five sleep sounds.">
 <link rel="canonical" href="{url}">
+<meta property="og:image" content="{SITE}img/shop-hero.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}
-  .disclose {{ font-size:13px; color:var(--muted); margin-top:14px; }}
-  .gears {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; margin-top:16px; }}
-  .gear {{ border:1px solid rgba(229,185,100,.4); border-radius:14px; padding:20px; background:rgba(255,255,255,.03); }}
-  .gear .pic {{ height:240px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:rgba(229,185,100,.07); border-radius:10px; margin-bottom:14px; }}
-  .gear .pic img {{ width:100%; height:100%; object-fit:cover; border-radius:10px; }}
-  .gear .cap {{ font-size:12px; color:var(--muted); margin:-8px 0 12px; }}
-  .gear svg {{ width:84px; height:84px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }}
-  .gear h3 {{ margin:0 0 6px; }} .gear p {{ font-size:15px; }}
+  .nav {{ display:flex; justify-content:space-between; align-items:center; padding:18px 24px; max-width:1180px; margin:0 auto; }}
+  .nav .brand {{ font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--cream); text-decoration:none; }}
+  .nav .links a {{ margin-left:22px; font-size:14px; text-decoration:none; color:var(--muted); }} .nav .links a:hover {{ color:var(--cream); }}
+  .hero {{ position:relative; max-width:1180px; margin:0 auto; min-height:360px; border-radius:20px; overflow:hidden;
+           background:linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 55%,rgba(11,11,13,.15) 100%),url(../img/shop-hero.jpg) center/cover;
+           display:flex; flex-direction:column; justify-content:center; padding:48px; }}
+  .hero .kick {{ font-size:13px; letter-spacing:4px; font-weight:600; color:var(--gold); }}
+  .hero h1 {{ font-size:clamp(42px,6vw,72px); margin-top:10px; text-align:left; }}
+  .hero p {{ max-width:480px; font-size:18px; margin-top:12px; }}
+  .disclose {{ font-size:12px; color:var(--muted); margin-top:18px; max-width:480px; }}
+  .trust {{ max-width:1180px; margin:26px auto 0; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }}
+  .trust div {{ display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid #2a241b; border-radius:12px; padding:14px 16px; font-size:14px; }}
+  .trust b {{ color:var(--gold); font-size:20px; }}
+  .shop {{ max-width:1180px; margin:0 auto; padding:40px 24px 10px; }}
+  .bar {{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:22px; }}
+  .bar h2 {{ margin:0; }}
+  .chips {{ display:flex; gap:8px; flex-wrap:wrap; }}
+  .chip {{ background:none; border:1px solid #3a3226; color:var(--cream); border-radius:20px; padding:8px 16px; font:500 14px Montserrat,sans-serif; cursor:pointer; }}
+  .chip.on, .chip:hover {{ background:var(--gold); color:#1a120a; border-color:var(--gold); }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,340px)); gap:26px; }}
+  .prod {{ background:var(--card); border:1px solid #2a241b; border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, border-color .2s, box-shadow .2s; }}
+  .prod:hover {{ transform:translateY(-4px); border-color:var(--gold); box-shadow:0 14px 40px rgba(0,0,0,.5); }}
+  .prod .img {{ position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; background:#1d1810; overflow:hidden; }}
+  .prod .img img {{ width:100%; height:100%; object-fit:cover; transition:transform .4s; }} .prod:hover .img img {{ transform:scale(1.04); }}
+  .prod .img svg {{ width:96px; height:96px; fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }}
+  .badge {{ position:absolute; top:14px; left:14px; background:var(--gold); color:#1a120a; font-size:12px; font-weight:700; letter-spacing:1px; padding:6px 12px; border-radius:20px; }}
+  .info {{ padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; }}
+  .cat {{ font-size:11px; letter-spacing:2.5px; font-weight:600; color:var(--gold); text-transform:uppercase; }}
+  .info h3 {{ font-size:20px; font-weight:600; margin:6px 0 8px; line-height:1.3; }}
+  .info p {{ font-size:14.5px; color:#e4d8c0; }}
+  .info ul {{ list-style:none; margin:12px 0 0; font-size:14px; }} .info li {{ padding-left:22px; position:relative; margin-top:6px; }}
+  .info li::before {{ content:"✓"; position:absolute; left:0; color:var(--gold); font-weight:700; }}
+  .buy {{ margin-top:auto; display:block; text-align:center; background:var(--gold); color:#1a120a; font-weight:700; text-decoration:none; padding:13px; border-radius:30px; }}
+  .info ul + .buy, .info p + .buy {{ margin-top:20px; }}
+  .buy:hover {{ background:#f3dfb6; }}
+  .fine {{ font-size:12px; color:var(--muted); text-align:center; margin-top:8px; }}
+  .cap {{ font-size:11px; color:var(--muted); text-align:center; margin-top:6px; font-style:italic; }}
+  .more {{ max-width:1180px; margin:0 auto; padding:30px 24px; }}
+  .grid.one {{ grid-template-columns:1fr; max-width:920px; }}
+  .grid.one .prod {{ flex-direction:row; }} .grid.one .img {{ flex:0 0 46%; aspect-ratio:auto; min-height:420px; }}
+  .grid.one .info {{ padding:34px 36px; }} .grid.one h3 {{ font-size:26px; }}
+  @media (max-width:640px) {{ .grid.one .prod {{ flex-direction:column; }} .grid.one .img {{ min-height:0; aspect-ratio:1/1; }} .grid.one .info {{ padding:20px 22px 22px; }} .hero {{ margin:0 16px; padding:32px 24px; min-height:300px; }} .nav .links a {{ margin-left:14px; }} .grid {{ grid-template-columns:1fr; }} }}
 </style>
 <script type="application/ld+json">
 {json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)}
 </script>
 </head>
 <body>
-<div class="wrap crumbs"><a href="../">Lights Out in Five</a> › Sleep gear</div>
-<header class="wrap g">
+<nav class="nav"><a class="brand" href="../">Lights Out in Five</a><div class="links"><a href="../">Home</a><a href="../black-screen-sleep-videos/">Guides</a><a href="{YT}">YouTube</a></div></nav>
+<div class="hero">
+  <div class="kick">THE LIGHTS OUT SHOP</div>
   <h1>Sleep gear</h1>
-  <div class="lead"><p>A good sleep sound does most of the work. These are a few things that help with the rest: something warm to curl up in, and ways to hear the rain without waking anyone else.</p></div>
-  <p class="disclose">As an Amazon Associate I earn from qualifying purchases. It doesn't cost you anything extra.</p>
-</header>
-<main class="wrap">
-{secs}  <section>
-    <h2>Then press play</h2>
-    <div class="guides"><a href="../black-screen-sleep-videos/">Black screen sleep videos</a> <a href="../sounds-to-block-out-noise-while-sleeping/">Sounds to block out noise</a> <a href="../cozy-ambience-for-sleeping/">Cozy ambience for sleeping</a></div>
-    <a class="cta" href="{YT}">All videos on YouTube</a>
-  </section>
+  <p>Cozy things for the nights you fall asleep to rain, thunder or a crackling fire.</p>
+  <div class="disclose">As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</div>
+</div>
+<div class="trust">
+  <div><b>✦</b>Picked to go with the sleep videos</div>
+  <div><b>☾</b>Things that help you settle in</div>
+  <div><b>↗</b>Buy safely through Amazon</div>
+</div>
+<main class="shop">
+  <div class="bar"><h2>Shop the picks</h2><div class="chips">{chips}</div></div>
+  <div class="grid{' one' if len(pj['products']) == 1 else ''}">
+{cards}  </div>
 </main>
+<section class="more">
+  <h2>Then press play</h2>
+  <div class="guides"><a href="../black-screen-sleep-videos/">Black screen sleep videos</a> <a href="../cozy-ambience-for-sleeping/">Cozy ambience for sleeping</a> <a href="../sounds-to-block-out-noise-while-sleeping/">Sounds to block out noise</a></div>
+  <a class="cta" href="{YT}">All videos on YouTube</a>
+</section>
 <footer class="wrap">
   <a href="../">Lights Out in Five</a> · <a href="{YT}">youtube.com/@LightsOutIn5</a><br>
   Product links are Amazon affiliate links. Prices and availability are shown on Amazon.
 </footer>
+<script>
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {{
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.prod').forEach(p => p.style.display = (b.dataset.c === 'all' || p.dataset.c === b.dataset.c) ? '' : 'none');
+}});
+</script>
 </body>
 </html>
 '''
+
 if os.path.exists(os.path.join(HERE, "products.json")):
     os.makedirs(os.path.join(HERE, "sleep-gear"), exist_ok=True)
     open(os.path.join(HERE, "sleep-gear", "index.html"), "w", encoding="utf-8").write(gear_page())

@@ -402,7 +402,74 @@ idx = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 links = "".join(f'      <a href="{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>\n' for g in GUIDES)
 idx = re.sub(r'(<div class="guides">\n).*?(    </div>)', lambda m: m.group(1) + links + m.group(2), idx, count=1, flags=re.S)
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(idx)
-# ---------- Pinterest: a tall pin image per video, and feed.xml (live videos only, linking to YouTube) ----------
+# ---------- one page per live video (Pinterest pins link here; the video plays embedded, with a YouTube button) ----------
+def vslug(v): return os.path.splitext(os.path.basename(v["img"]))[0]
+def video_page(v):
+    vid = re.search(r"v=([\w-]+)", v["url"]).group(1)
+    url = SITE + "videos/" + vslug(v) + "/"
+    vo = vobj.get(v["url"], {})
+    name = vo.get("name", v["title"])
+    gs = [g for g in GUIDES if g["videos"] is None or v["title"] in g["videos"]]
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": name, "isPartOf": {"@id": SITE + "#website"},
+              "about": {"@id": SITE + "#channel"}, "inLanguage": "en"},
+             {"@type": "BreadcrumbList", "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "Lights Out in Five", "item": SITE},
+               {"@type": "ListItem", "position": 2, "name": v["title"], "item": url}]}]
+    if vo: graph.append(vo)
+    links = " ".join(f'<a href="../../{g["slug"]}/">{html.escape(g["h1"][0].upper() + g["h1"][1:])}</a>' for g in gs)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(v["title"])}: 8 Hours, Black Screen | Lights Out in Five</title>
+<meta name="description" content="{html.escape(v["blurb"])} 5 minutes of a cozy scene, then a black screen with real sound for 8 hours. No music.">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="{html.escape(name)}">
+<meta property="og:image" content="{SITE}{v["img"]}">
+<meta property="og:url" content="{url}">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}
+  .player {{ position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--gold); margin-top:22px; }}
+  .player iframe {{ position:absolute; inset:0; width:100%; height:100%; border:0; }}
+  .big {{ display:inline-block; margin-top:22px; font-size:20px; }}
+</style>
+<script type="application/ld+json">
+{json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)}
+</script>
+</head>
+<body>
+<div class="wrap crumbs"><a href="../../">Lights Out in Five</a> › {html.escape(v["title"])}</div>
+<header class="wrap g">
+  <h1>{html.escape(v["title"])}</h1>
+  <div class="lead"><p>{html.escape(v["blurb"])}</p><p>{html.escape(v["meta"])}. Five minutes to settle in, then the lights go out.</p></div>
+</header>
+<main class="wrap">
+  <div class="player"><iframe src="https://www.youtube.com/embed/{vid}" title="{html.escape(name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+  <a class="cta big" href="{v["url"]}">▶ Watch the full 8 hours on YouTube</a>
+  <section>
+    <h2>More like this</h2>
+    <div class="guides">{links}</div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../../">Lights Out in Five</a> · <a href="{YT}">youtube.com/@LightsOutIn5</a><br>
+  Sound credits are listed in the video's description on YouTube.
+</footer>
+</body>
+</html>
+'''
+live_videos = [v for v in videos if v["url"]]
+for v in live_videos:
+    d = os.path.join(HERE, "videos", vslug(v)); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(video_page(v))
+open(os.path.join(HERE, "sitemap.xml"), "w").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n"
+              for u in urls + [SITE + "videos/" + vslug(v) + "/" for v in live_videos]) + "</urlset>\n")
+
+# ---------- Pinterest: a tall pin image per video, and feed.xml (live videos only, linking to each video page, which embeds the YouTube video) ----------
 import subprocess, email.utils
 os.makedirs(os.path.join(HERE, "img", "pins"), exist_ok=True)
 jobs = []
@@ -430,7 +497,7 @@ for v in videos:
     pin = SITE + v["pin"]
     items.append((vo.get("uploadDate", ""), f"""  <item>
     <title>{html.escape(name)}</title>
-    <link>{html.escape(v["url"])}</link>
+    <link>{SITE}videos/{vslug(v)}/</link>
     <guid isPermaLink="false">{html.escape(v["url"])}</guid>
     <pubDate>{rfc822(vo.get("uploadDate", ""))}</pubDate>
     <description><![CDATA[<img src="{pin}" alt="{html.escape(v['alt'])}"><p>{html.escape(desc)}</p>]]></description>
@@ -441,7 +508,7 @@ for v in videos:
 items.sort(key=lambda x: x[0], reverse=True)
 open(os.path.join(HERE, "feed.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
-    f'  <title>Lights Out in Five: sleep sounds with a black screen</title>\n  <link>{YT}</link>\n'
+    f'  <title>Lights Out in Five: sleep sounds with a black screen</title>\n  <link>{SITE}</link>\n'
     f'  <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>\n'
     '  <description>8-hour sleep videos: 5 minutes of a cozy scene, then the lights go out while real rain, thunder, wind or fire sounds play all night.</description>\n'
     f'  <language>en</language>\n  <lastBuildDate>{email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))}</lastBuildDate>\n'

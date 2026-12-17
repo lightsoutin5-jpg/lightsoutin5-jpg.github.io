@@ -488,7 +488,8 @@ def gear_page():
         if not ps: continue
         cards = ""
         for p in ps:
-            pic = (f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
+            pic = (p["embed_html"] if p.get("embed_html") else  # image code copied as-is from an Amazon Associates tool
+                   f'<img src="{html.escape(p["image"])}" alt="{html.escape(p["name"])}" loading="lazy">' if p.get("image")
                    else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICONS.get(p.get("icon"), ICONS["pillow"])}</svg>')
             cards += f'''      <div class="gear">
         <div class="pic">{pic}</div>

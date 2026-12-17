@@ -1,5 +1,5 @@
 {
-  "_how_to": "Add a product: copy one entry, change name/why/link/category. 'image' is optional (Amazon SiteStripe image URL only). 'icon' is one of: blanket, headphones, mask, speaker, light, pillow. Then run python3 build.py.",
+  "_how_to": "Add a product: copy one entry, change name/why/link/category. Picture, in order of preference: 'embed_html' = image or Text+Image code exactly as an Amazon Associates tool (SiteStripe on desktop, Associates Central) gives it; 'image' = an image URL from Amazon's tools or your own photo in img/gear/. 'icon' (blanket, headphones, mask, speaker, light, pillow) is used when neither is set. Then run python3 build.py.",
   "categories": [
     {
       "id": "comfort",

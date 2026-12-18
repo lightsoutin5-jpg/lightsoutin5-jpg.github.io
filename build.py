@@ -30,6 +30,7 @@ for a in re.findall(r"<article>(.*?)</article>", src, re.S):
 ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S).group(1))
 vobj = {g["url"]: g for g in ld["@graph"] if g.get("@type") == "VideoObject"}
 V = {v["title"]: v for v in videos}
+ORG = next(n for n in ld["@graph"] if n.get("@type") == "Organization")
 
 # ---------- the guides ----------
 GUIDES = [
@@ -283,6 +284,79 @@ GUIDES = [
        ]),
 ]
 
+# ---------- sources (checked) and per-guide extras: quick answer, example, research ----------
+AUTHOR = "Lights Out in Five"
+PUBLISHED = "2026-12-17"
+SOURCES = {
+  "light_sleep": ("Mason et al., <i>Light exposure during sleep impairs cardiometabolic function</i>, PNAS, 2022",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8944904/",
+    "In a 2022 Northwestern University study, 20 healthy adults slept one night with moderate room light (100 lux). Compared with a dim room, their heart rate stayed higher through the night and their insulin resistance was higher the next morning. It was a small, one-night study, but the researchers' advice was simple: keep the bedroom dark."),
+  "tv_light": ("NIH, <i>Sleeping with artificial light at night associated with weight gain in women</i>, 2019",
+    "https://www.nih.gov/news-events/news-releases/sleeping-artificial-light-night-associated-weight-gain-women",
+    "A 2019 NIH study of 43,722 women found that sleeping with a TV or a light on in the room was linked to a 17% higher risk of gaining 5 kg or more over about five years. A small nightlight showed no link. It's an observational study, so it shows an association, not proof that the light caused it."),
+  "blue": ("Harvard Health Publishing, <i>Blue light has a dark side</i>",
+    "https://www.health.harvard.edu/staying-healthy/blue-light-has-a-dark-side",
+    "Light at night suppresses melatonin, the hormone that tells your body it's time to sleep. Harvard Health notes that even 8 lux, dimmer than most table lamps, can have an effect, and that blue light, the kind screens give off, has the strongest effect."),
+  "masking": ("Stanchina et al., <i>The influence of white noise on sleep in subjects exposed to ICU noise</i>, Sleep Medicine, 2005",
+    "https://pubmed.ncbi.nlm.nih.gov/16139772/",
+    "In a 2005 sleep-lab study, recorded hospital noise raised sleepers' arousals to about 48 an hour. When steady background noise was played as well, arousals stayed close to normal, about 16 an hour against 13 on a quiet night. The researchers found that what woke people was the jump in sound above the background, not how loud the noise was. The study was small (4 people), so treat it as a clue rather than a final answer."),
+  "night_noise": ("World Health Organization, <i>Night noise guidelines for Europe</i>, 2009",
+    "https://www.who.int/europe/publications/i/item/9789289041737",
+    "The World Health Organization recommends that average night-time noise outside homes stays below 40 dB, because sleep starts to be disturbed around that level; its evidence put the threshold for being woken at about 42 dB."),
+  "sleep_need": ("CDC, <i>FastStats: Sleep in Adults</i>",
+    "https://www.cdc.gov/sleep/data-and-statistics/adults.html",
+    "The CDC recommends that adults get at least 7 hours of sleep a night, which is why every Lights Out in Five video runs for 8 hours rather than stopping partway through the night."),
+  "hearing": ("WHO and ITU, <i>Safe listening devices and systems</i> standard",
+    "https://www.who.int/publications/i/item/9789241515276",
+    "The WHO and ITU safe-listening standard puts the limit for adults at about 80 dB for 40 hours a week, and much less time at higher volumes. Sleep sounds should sit far below that: quiet enough that you could talk over them easily."),
+}
+EXTRA = {
+  "black-screen-sleep-videos": dict(
+    answer="A <b>black screen sleep video</b> is a long sleep video whose picture goes dark so that only the sound keeps playing. On Lights Out in Five, the screen fades to black at 5:00 and real rain, thunder, wind or fire sounds play for 8 hours.",
+    example="For example, if you fall asleep to rain on your phone at 11 p.m., a normal video keeps the screen lit until 7 a.m. A black screen video stops lighting the room at 11:05, while the rain keeps playing.",
+    research=["light_sleep", "tv_light", "blue"]),
+  "rain-sounds-for-sleeping": dict(
+    answer="<b>Rain sounds for sleeping</b> are long recordings of steady rainfall played at a low volume to help you relax and to cover background noise. They work because rain is even and has no rhythm or melody to follow.",
+    example="For example, if a car door outside usually wakes you, steady rain playing at a low level makes that door a smaller jump above the background, so it's less likely to reach you.",
+    research=["masking", "night_noise", "sleep_need"]),
+  "rain-and-thunder-sounds-for-sleeping": dict(
+    answer="<b>Rain and thunder sounds for sleeping</b> are storm recordings where steady rain carries the night and thunder rolls in now and then. For sleep, the thunder needs to be soft and distant, because a sudden crack is a jump in sound that can wake you.",
+    example="For example, in Thunderstorm in a Cozy Attic a roll of thunder builds over a few seconds rather than cracking, so it stays a low rumble under the rain.",
+    research=["masking", "night_noise"]),
+  "fireplace-sounds-for-sleeping": dict(
+    answer="<b>Fireplace sounds for sleeping</b> are recordings of a crackling wood fire, with soft pops and hisses and no beat or melody. They suit people who find rain too cold or too busy.",
+    example="For example, if your bedroom is very quiet and every creak of the house catches your attention, a low fire gives the room a gentle, steady background instead.",
+    research=["masking", "sleep_need"]),
+  "blizzard-sounds-for-sleeping": dict(
+    answer="<b>Blizzard sounds for sleeping</b> are recordings of strong winter wind, ideally heard from indoors so the gusts are softened. Wind is deep and steady, which makes it good at covering low noises like traffic.",
+    example="For example, if you live on a busy road, the low roar of Blizzard Cabin sits in the same range as passing traffic and makes it much less noticeable.",
+    research=["masking", "night_noise"]),
+  "christmas-sleep-sounds": dict(
+    answer="<b>Christmas sleep sounds</b> are festive ambience videos (a crackling fire, snow outside the window) made for falling asleep. Lights Out in Five's versions have no Christmas music, so there's no melody to keep you listening.",
+    example="For example, on Christmas Eve you can put Cozy Christmas Fireplace on the TV in a guest room: five minutes of the decorated cottage, then the screen goes dark and only the fire carries on.",
+    research=["blue", "sleep_need"]),
+  "cozy-ambience-for-sleeping": dict(
+    answer="<b>Cozy ambience for sleeping</b> means videos that combine a warm, comforting scene (a cottage, a cabin, an attic) with steady natural sound. On Lights Out in Five you see the scene for 5 minutes, then the screen goes dark so it doesn't keep lighting the room.",
+    example="For example, picture yourself under the attic roof while the storm rolls over the hills, then close your eyes at 5:00 when the lights go out, and keep the picture in your head.",
+    research=["light_sleep", "blue"]),
+  "sleep-sounds-for-adults": dict(
+    answer="<b>Sleep sounds for adults</b> are calm, music-free recordings of things like rain, wind and fire, rather than the lullabies and cartoons made for babies. They give a busy mind something easy to rest on without anything to follow.",
+    example="For example, if you lie awake replaying the day, a steady rain recording gives your attention somewhere neutral to settle instead of the next thought.",
+    research=["sleep_need", "light_sleep", "masking"]),
+  "sounds-to-block-out-noise-while-sleeping": dict(
+    answer="<b>Sound masking</b> is playing a steady background sound so that sudden noises stand out less. It doesn't cancel the noise; it raises the background so the jump from quiet to noise is smaller.",
+    example="For example, a partner's snoring that starts after a silent minute is a big jump; with heavy rain playing at a low level the same snore is a much smaller change, so it's less likely to wake you.",
+    research=["masking", "night_noise", "hearing"]),
+  "fall-asleep-with-the-tv-on": dict(
+    answer="<b>Falling asleep with the TV on</b> is a common habit, but the light and the changing volume can keep disturbing you. A black screen sleep video keeps the sound and removes the light.",
+    example="For example, instead of leaving a TV series on (bright scenes, loud adverts, autoplay into the next episode), you play an 8-hour Lights Out in Five video: the picture goes dark at 5:00 and the sound stays level all night.",
+    research=["tv_light", "light_sleep", "blue"]),
+  "natural-sleep-sounds-no-music": dict(
+    answer="<b>Natural sleep sounds</b> are real recordings of nature, such as rain, wind, thunder and fire, rather than music or computer-generated noise. With no melody, there's nothing for your mind to follow.",
+    example="For example, the thunderstorm in Thunderstorm in a Cozy Attic blends two real storm recordings, so the rumbles fall at natural, uneven times instead of repeating every few seconds.",
+    research=["masking", "sleep_need"]),
+}
+
 # ---------- page template ----------
 CSS = open(os.path.join(HERE, "index.html"), encoding="utf-8").read().split("<style>")[1].split("</style>")[0]
 CSS += """
@@ -290,6 +364,12 @@ CSS += """
   header.g { padding:28px 24px 8px; text-align:left; } header.g h1 { font-size:clamp(38px,6vw,64px); }
   .lead p { font-size:18px; margin-top:14px; max-width:760px; }
   .prose p, .prose li { font-size:16px; max-width:760px; } .prose ul { margin:10px 0 0 22px; } .prose li { margin-top:8px; }
+  .prose p + p { margin-top:14px; }
+  .byline { font-size:14px; color:var(--muted); margin-top:10px; } .byline a { color:var(--muted); }
+  .answer { border-left:3px solid var(--gold); background:rgba(255,255,255,.04); padding:14px 18px; margin-top:22px; max-width:760px; border-radius:0 8px 8px 0; }
+  .answer h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; font-family:Montserrat,sans-serif; color:var(--gold); }
+  .answer p { margin:0; font-size:17px; }
+  .sources ol { margin:10px 0 0 22px; } .sources li { font-size:14px; margin-top:6px; max-width:760px; } .sources a { word-break:break-word; }
   .guides { display:flex; flex-wrap:wrap; gap:10px; } .guides a { border:1px solid var(--gold); border-radius:20px; padding:6px 14px; text-decoration:none; font-size:14px; }
 """
 
@@ -310,10 +390,16 @@ def page(g):
     url = SITE + g["slug"] + "/"
     vs = videos if g["videos"] is None else [V[t] for t in g["videos"] if t in V]
     live = [v for v in vs if v["url"]]
+    ex = EXTRA.get(g["slug"], {})
     graph = [
       {"@type": "WebPage", "@id": url, "url": url, "name": g["title"], "description": g["desc"],
        "keywords": g["keywords"], "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#channel"},
        "dateModified": datetime.date.today().isoformat(), "inLanguage": "en"},
+      {"@type": "Article", "@id": url + "#article", "headline": g["title"][:110], "description": g["desc"],
+       "image": SITE + vs[0]["img"], "author": {"@id": SITE + "#channel"}, "publisher": {"@id": SITE + "#channel"},
+       "datePublished": PUBLISHED, "dateModified": datetime.date.today().isoformat(), "mainEntityOfPage": {"@id": url},
+       "inLanguage": "en", "citation": [SOURCES[k][1] for k in ex.get("research", [])]},
+      ORG,
       {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Lights Out in Five", "item": SITE},
         {"@type": "ListItem", "position": 2, "name": g["h1"], "item": url}]},
@@ -327,6 +413,16 @@ def page(g):
           for i, v in enumerate(live)]})
     body = "".join(f"<section class=\"prose\"><h2>{h}</h2>" + "".join(p if p.startswith("<") else f"<p>{p}</p>" for p in ps) + "</section>\n"
                    for h, ps in g["body"])
+    if ex.get("research"):
+        body += ("<section class=\"prose\"><h2>What the research says</h2>"
+                 + "".join(f'<p>{SOURCES[k][2]} <a href="{SOURCES[k][1]}" rel="noopener">[{i + 1}]</a></p>' for i, k in enumerate(ex["research"]))
+                 + "</section>\n")
+    if ex.get("example"):
+        body = f'<section class="prose"><h2>A real-life example</h2><p>{ex["example"]}</p></section>\n' + body
+    sources = ("" if not ex.get("research") else '  <section class="sources"><h2>Sources</h2><ol>'
+               + "".join(f'<li>{SOURCES[k][0]}. <a href="{SOURCES[k][1]}" rel="noopener">{SOURCES[k][1]}</a></li>' for k in ex["research"])
+               + "</ol></section>\n")
+    answer = f'<div class="answer"><h2>Quick answer</h2><p>{ex["answer"]}</p></div>' if ex.get("answer") else ""
     others = " ".join(f'<a href="../{o["slug"]}/">{html.escape(o["h1"])}</a>' for o in GUIDES if o is not g)
     faq = "".join(f"<dt>{html.escape(q)}</dt><dd>{html.escape(a)}</dd>" for q, a in g["faq"])
     return f'''<!DOCTYPE html>
@@ -353,6 +449,8 @@ def page(g):
 <div class="wrap crumbs"><a href="../">Lights Out in Five</a> › {html.escape(g["h1"])}</div>
 <header class="wrap g">
   <h1>{html.escape(g["h1"][0].upper() + g["h1"][1:])}</h1>
+  <div class="byline">By <a href="{YT}">{AUTHOR}</a> · Updated {datetime.date.today().strftime("%-d %B %Y")}</div>
+  {answer}
   <div class="lead">{"".join(f"<p>{p}</p>" for p in g["intro"])}</div>
   <div class="timeline" aria-label="Each video: scenery from 0:00, black screen from 5:00 to 8 hours">
     <div class="lit"><b>0:00</b><span>SCENERY</span></div><div class="fade"></div><div class="dark"><b>5:00 → 8 HOURS</b><span>BLACK + SOUND</span></div>
@@ -369,7 +467,7 @@ def page(g):
     <h2>Questions</h2>
     <dl>{faq}</dl>
   </section>
-  <section>
+{sources}  <section>
     <h2>More sleep sounds</h2>
     <div class="guides">{others}</div>
     <a class="cta" href="{YT}">All videos on YouTube</a>

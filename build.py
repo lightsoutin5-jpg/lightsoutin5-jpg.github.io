@@ -293,7 +293,7 @@ SOURCES = {
     "In a 2022 Northwestern University study, 20 healthy adults slept one night with moderate room light (100 lux). Compared with a dim room, their heart rate stayed higher through the night and their insulin resistance was higher the next morning. It was a small, one-night study, but the researchers' advice was simple: keep the bedroom dark."),
   "tv_light": ("NIH, <i>Sleeping with artificial light at night associated with weight gain in women</i>, 2019",
     "https://www.nih.gov/news-events/news-releases/sleeping-artificial-light-night-associated-weight-gain-women",
-    "A 2019 NIH study of 43,722 women found that sleeping with a TV or a light on in the room was linked to a 17% higher risk of gaining 5 kg or more over about five years. A small nightlight showed no link. It's an observational study, so it shows an association, not proof that the light caused it."),
+    "A 2019 NIH study of 43,722 women found that sleeping with a TV or a light on in the room was linked to a 17% higher risk of gaining 5 kg or more. A small nightlight showed no link. It's an observational study, so it shows an association, not proof that the light caused it."),
   "blue": ("Harvard Health Publishing, <i>Blue light has a dark side</i>",
     "https://www.health.harvard.edu/staying-healthy/blue-light-has-a-dark-side",
     "Light at night suppresses melatonin, the hormone that tells your body it's time to sleep. Harvard Health notes that even 8 lux, dimmer than most table lamps, can have an effect, and that blue light, the kind screens give off, has the strongest effect."),
@@ -357,6 +357,104 @@ EXTRA = {
     research=["masking", "sleep_need"]),
 }
 
+# ---------- articles (same template; sleep advice related to the videos and the shop) ----------
+GEAR_NOTE = '<p class="note">Links to our <a href="../sleep-gear/">sleep gear page</a> go to products we list there; it uses Amazon affiliate links, so we may earn a small commission at no extra cost to you. We haven\'t lab-tested these products: this is a guide to what to look for.</p>'
+GUIDES += [
+  dict(slug="sleep-headphones-vs-speaker",
+       title="Sleep Headphones vs a Speaker for Sleep Sounds: Which Should You Use?",
+       h1="Sleep headphones vs a speaker",
+       desc="Should you play sleep sounds through a speaker or sleep headphones? When each one makes sense, what to look for in sleep headphones, and how loud is too loud.",
+       keywords="sleep headphones vs speaker, best way to play sleep sounds, sleep headphones for side sleepers, headband headphones for sleeping, sleep sounds volume",
+       videos=["Rain on the Window", "Thunderstorm in a Cozy Attic", "Rain on a Tent"],
+       intro=[
+         "If you fall asleep to rain or a crackling fire, the sound has to come from somewhere: a phone on the bedside table, a speaker, the TV, or headphones made for sleeping in.",
+         "There isn't one right answer. It mostly depends on whether you share the room and how you sleep.",
+       ],
+       body=[
+         ("Use a speaker if you sleep alone", [
+           "A speaker is the simplest option: nothing on your head, nothing to charge overnight, and the sound fills the room evenly. A phone speaker works, but a small bedside speaker sounds fuller at low volume, which matters for rain and wind.",
+           "<ul><li>Put it a few feet away rather than right next to your head.</li><li>Place it between you and the noise you want to cover, such as near the window or the shared wall.</li><li>Keep the volume low: just enough to soften the noises you'd otherwise hear.</li></ul>",
+         ]),
+         ("Use sleep headphones if you share the room", [
+           "If your partner can't sleep with rain playing, or you need to cover their snoring, sleep headphones keep the sound to you. Sleep headphones are usually a soft headband or eye mask with thin, flat speakers inside, so they don't press into your ear when you lie on your side.",
+           "<ul><li><b>Flat speakers:</b> regular earbuds dig in when you lie on your side; thin padded speakers don't.</li><li><b>Battery that lasts the night:</b> look for at least 8 hours, so the sound doesn't cut out at 3 a.m.</li><li><b>Washable fabric:</b> you'll wear it every night.</li><li><b>A mask version</b> if you also want to block light, which is handy in summer or when a partner reads late.</li></ul>",
+           GEAR_NOTE,
+         ]),
+         ("How loud should sleep sounds be?", [
+           "Quieter than most people think. Sleep sounds should sit in the background, low enough that you could easily talk over them. The goal is to smooth out sudden noises, not to drown everything out. With headphones especially, start at the lowest volume you can hear and only nudge it up if needed.",
+         ]),
+       ],
+       faq=[
+         ("Can I sleep with regular earbuds in?", "Many people do, but hard earbuds can be uncomfortable on your side and fall out. Soft headband-style sleep headphones are made for lying down."),
+         ("Is a phone speaker good enough?", "Yes, to start. A small speaker sounds fuller at low volume, which makes rain and wind sound more natural."),
+         ("Does the black screen matter with headphones?", "Yes. Even with headphones, a phone lighting up beside your bed adds light to the room. Lights Out in Five videos go black at 5:00."),
+       ]),
+  dict(slug="white-noise-vs-rain-sounds",
+       title="White Noise vs Rain Sounds for Sleep: What's the Difference?",
+       h1="White noise vs rain sounds",
+       desc="White, pink and brown noise compared with natural rain, wind and fire sounds for sleep: what each one is, how they cover noise, and how to choose.",
+       keywords="white noise vs rain sounds, pink noise vs white noise sleep, brown noise for sleep, is rain white noise, best noise color for sleep",
+       videos=["Rain on the Window", "Blizzard Cabin", "Thunderstorm in a Cozy Attic", "Cozy Christmas Fireplace"],
+       intro=[
+         "White noise, pink noise, brown noise, rain: they're all steady sounds people play to sleep. They work in a similar way, but they don't sound the same, and the one you'll like depends on how bright or deep you want the sound to be.",
+       ],
+       body=[
+         ("The noise colours, in plain words", [
+           "<ul><li><b>White noise</b> is a hiss with equal energy at every pitch, like an untuned radio. It's very good at covering noise, but many people find it harsh and bright.</li><li><b>Pink noise</b> is softer: it has less energy at the high end, so it sounds more like a steady waterfall or heavy rain.</li><li><b>Brown noise</b> is deeper still, a low rumble like strong wind or distant thunder.</li></ul>",
+         ]),
+         ("Where rain, wind and fire fit", [
+           "Natural sounds aren't perfectly even like generated noise, but they behave in a similar way. Steady rain sits close to pink noise, a deep wind or thunderstorm leans towards brown noise, and a crackling fire is quieter and sparser, better for a quiet room than a noisy one.",
+           "<ul><li><b>Want maximum masking, don't mind a hiss?</b> White noise.</li><li><b>Want something steady but softer?</b> Rain, such as Rain on the Window.</li><li><b>Want a deep sound for traffic or snoring?</b> Wind or a storm, such as Blizzard Cabin or Thunderstorm in a Cozy Attic.</li><li><b>Room already quiet, just don't like silence?</b> A low fire, such as Cozy Christmas Fireplace.</li></ul>",
+         ]),
+         ("Why some people prefer natural sounds", [
+           "Generated noise is identical all night, which some people love and others find artificial. Real recordings have small, natural variations, which many find easier to listen to for hours. The trade-off is that natural sounds need to be evened out, so a gust or crack doesn't jump out. That's why Lights Out in Five softens thunder peaks and smooths the level.",
+         ]),
+       ],
+       faq=[
+         ("Is rain white noise?", "Not exactly. Steady rain has less high-frequency hiss than white noise, so it's closer to pink noise."),
+         ("Which is best for snoring?", "Deeper sounds usually work better for low noises like snoring: brown noise, wind or a storm."),
+         ("Is it OK to play noise all night?", "At a low volume, many people do. Keep it quiet enough to talk over."),
+       ]),
+  dict(slug="how-to-make-your-bedroom-darker",
+       title="How to Make Your Bedroom Darker for Better Sleep: 8 Simple Fixes",
+       h1="How to make your bedroom darker",
+       desc="Simple ways to make your bedroom darker at night: blackout curtains, covering standby lights, a sleep mask, a warm dim lamp before bed, and sleep sounds with a black screen.",
+       keywords="how to make bedroom darker, dark bedroom for sleep, blackout bedroom tips, light in bedroom at night, sleeping with light on",
+       videos=["Rain on the Window", "Cozy Christmas Fireplace"],
+       intro=[
+         "Most bedrooms aren't as dark as they seem. Street lights round the curtains, standby lights on a TV, a phone lighting up with notifications, a hall light under the door: it adds up.",
+         "Here are simple fixes, cheapest first.",
+       ],
+       body=[
+         ("8 ways to get the room darker", [
+           "<ol><li><b>Check the room at night.</b> Lie in bed with the lights off for a minute and notice every light you can see.</li><li><b>Cover standby lights.</b> A small piece of dark tape over TV, charger and router lights works.</li><li><b>Turn your phone face down,</b> or turn on do-not-disturb so notifications don't light the screen.</li><li><b>Use a black screen if you fall asleep to a video.</b> Lights Out in Five videos fade to black at 5:00, so the sound plays on without the glow.</li><li><b>Block the gap under the door</b> with a draught excluder.</li><li><b>Blackout curtains or blinds</b> for street lights and early summer mornings.</li><li><b>A sleep mask</b> if you can't control the room, such as when travelling or when a partner reads late.</li><li><b>Swap bright overhead light for a dim, warm lamp</b> in the hour before bed, and turn it off when you sleep.</li></ol>",
+           GEAR_NOTE,
+         ]),
+         ("If you need some light", [
+           "Not everyone likes complete darkness. If you need a little light to get up in the night, a small, warm-coloured nightlight placed low down is a better choice than a lamp or the TV.",
+         ]),
+       ],
+       faq=[
+         ("Is a nightlight OK?", "A small, dim, warm nightlight is very different from a lamp or TV. In the NIH study below, a small nightlight wasn't linked to the weight gain seen with a TV or light on."),
+         ("Do I need blackout curtains?", "Only if outside light gets in. Start with the free fixes: standby lights, your phone and the TV."),
+         ("Does a black screen on the TV really help?", "It removes the changing, bright picture. On OLED TVs and phones black pixels are switched off, so the screen gives off almost no light."),
+       ]),
+]
+EXTRA.update({
+  "sleep-headphones-vs-speaker": dict(
+    answer="<b>Sleep headphones</b> are soft headbands or eye masks with thin, flat speakers inside, made to wear lying down. Use a speaker if you sleep alone; use sleep headphones if you share the room or need to cover a partner's snoring.",
+    example="For example, if your partner wants silence but you need rain to fall asleep, a headband with flat speakers lets you play Rain on the Window without disturbing them.",
+    research=["hearing", "masking"]),
+  "white-noise-vs-rain-sounds": dict(
+    answer="<b>White noise</b> is a steady hiss with equal energy at every pitch; <b>pink noise</b> is softer and closer to steady rain; <b>brown noise</b> is a deep rumble like wind or distant thunder. All of them work by making sudden sounds stand out less.",
+    example="For example, if a neighbour's TV comes through the wall, steady rain covers voices well; if it's lorries on the road outside, a deeper wind or storm sound covers the rumble better.",
+    research=["masking", "night_noise"]),
+  "how-to-make-your-bedroom-darker": dict(
+    answer="<b>A dark bedroom</b> is one where you can't make out the light sources once your eyes adjust: no standby lights, no screen glow, no street light round the curtains. The free fixes (covering standby lights, the phone face down, a black screen video) usually make the biggest difference.",
+    example="For example, a TV left on all night can light a whole bedroom; the same TV playing an 8-hour Lights Out in Five video goes dark at 5:00 while the sound carries on.",
+    research=["light_sleep", "tv_light", "blue"]),
+})
+
 # ---------- page template ----------
 CSS = open(os.path.join(HERE, "index.html"), encoding="utf-8").read().split("<style>")[1].split("</style>")[0]
 CSS += """
@@ -364,7 +462,7 @@ CSS += """
   header.g { padding:28px 24px 8px; text-align:left; } header.g h1 { font-size:clamp(38px,6vw,64px); }
   .lead p { font-size:18px; margin-top:14px; max-width:760px; }
   .prose p, .prose li { font-size:16px; max-width:760px; } .prose ul { margin:10px 0 0 22px; } .prose li { margin-top:8px; }
-  .prose p + p { margin-top:14px; }
+  .prose p + p { margin-top:14px; } .prose ol { margin:10px 0 0 22px; } .note { font-size:14px; color:var(--muted); margin-top:14px; }
   .byline { font-size:14px; color:var(--muted); margin-top:10px; } .byline a { color:var(--muted); }
   .answer { border-left:3px solid var(--gold); background:rgba(255,255,255,.04); padding:14px 18px; margin-top:22px; max-width:760px; border-radius:0 8px 8px 0; }
   .answer h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; font-family:Montserrat,sans-serif; color:var(--gold); }

@@ -845,6 +845,48 @@ for v in videos:
     <media:content url="{pin}" medium="image" type="image/jpeg" width="1000" height="1500"/>
   </item>
 """))
+# ---------- PINS2: three full-bleed pins per video (scene / lights out / quote), released a few per day ----------
+PINS2 = json.load(open(os.path.join(HERE, "pins", "pins2_videos.json")))
+KW = {  # Pinterest is a search engine: title + description carry the phrases people search
+ "rain-on-a-tent": ("Rain on a Tent Sounds for Sleeping", "cozy rainy night aesthetic, camping in the rain, tent rain sounds, rain sounds for sleeping"),
+ "thunderstorm-attic": ("Thunderstorm Sounds for Sleeping in a Cozy Attic", "cozy attic bedroom aesthetic, rainy night window, thunderstorm sounds, rain and thunder for sleep"),
+ "rain-and-thunder-car": ("Rain on a Car Sounds for Sleeping", "car camping aesthetic, cozy car bed, rain on car roof sounds, rainy night"),
+ "blizzard-cabin": ("Blizzard Sounds for Sleeping in a Cozy Cabin", "cozy winter cabin aesthetic, log cabin fireplace, snowstorm sounds, winter night"),
+ "winter-lamppost": ("Snowy Winter Forest Sounds for Sleeping", "winter wonderland aesthetic, snowy forest at night, Narnia inspired, winter ambience"),
+ "night-train": ("Sleeper Train Sounds for Sleeping", "night train aesthetic, cozy train cabin, train ride sounds, snowy night journey"),
+ "christmas-eve": ("Christmas Eve Fireplace Sounds for Sleeping", "cozy Christmas aesthetic, Christmas fireplace, Christmas tree lights, snowy Christmas night"),
+}
+VNAME = {"scene": "", "out": " | Lights Out at 5:00", "quote": " | Cozy Sleep Sounds"}
+START = datetime.date(2026, 12, 22)
+pubs = {vslug(v): v for v in videos if v["url"]}
+queue = [(row, var) for var in ("scene", "out", "quote") for row in PINS2]
+today_d = datetime.date.fromisoformat(os.environ["PIN_TODAY"]) if os.environ.get("PIN_TODAY") else datetime.datetime.now(datetime.timezone.utc).date()
+for slot, (row, var) in enumerate(queue):  # fixed slot per pin, so a released pin never moves
+    s = row[0]
+    v = pubs.get(s)
+    if not v: continue                       # not public on YouTube yet
+    vo = vobj.get(v["url"], {})
+    live = datetime.date.fromisoformat(vo["uploadDate"][:10]) if vo.get("uploadDate") else START
+    rel = max(START + datetime.timedelta(days=slot // 3), live + datetime.timedelta(days={"scene": 0, "out": 2, "quote": 4}[var]))
+    if rel > today_d: continue               # released later: the daily build adds it on its day
+    img = f"img/pins2/{s}-{var}.jpg"
+    if not os.path.exists(os.path.join(HERE, img)): continue
+    t1, kw = KW.get(s, (v["title"], ""))
+    name = (t1 + VNAME[var] + " | 8 Hours Black Screen")[:100]
+    desc = (f"{v['blurb']} Five minutes of a cozy scene, then the lights go out and the screen fades to black while the sound plays for 8 hours. "
+            f"Real recordings, no music. {kw}. Watch the full video on YouTube.")[:490]
+    when = datetime.datetime.combine(rel, datetime.time(14 + 3 * (slot % 3), 0), datetime.timezone.utc).isoformat()
+    url = SITE + img
+    items.append((when, f"""  <item>
+    <title>{html.escape(name)}</title>
+    <link>{SITE}videos/{vslug(v)}/</link>
+    <guid isPermaLink="false">{html.escape(v["url"])}#pin2-{var}</guid>
+    <pubDate>{rfc822(when)}</pubDate>
+    <description><![CDATA[<img src="{url}" alt="{html.escape(v['alt'])}"><p>{html.escape(desc)}</p>]]></description>
+    <enclosure url="{url}" type="image/jpeg" length="{os.path.getsize(os.path.join(HERE, img))}"/>
+    <media:content url="{url}" medium="image" type="image/jpeg" width="1000" height="1500"/>
+  </item>
+"""))
 items.sort(key=lambda x: x[0], reverse=True)
 open(os.path.join(HERE, "feed.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'

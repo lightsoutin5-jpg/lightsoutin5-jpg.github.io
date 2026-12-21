@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;height:1500px;overflow:hidden;background:#000;font-family:Montserrat,sans-serif;color:#f6ecdc;position:relative}
+.sc{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+.topshade{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,0))}
+.botshade{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.title{position:absolute;top:96px;left:50px;right:50px;text-align:center}
+h1{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:118px;line-height:.95;text-shadow:0 4px 28px rgba(0,0,0,.85)}
+.sub{font-size:32px;letter-spacing:6px;font-weight:600;color:#f1c878;margin-top:26px;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.foot{position:absolute;bottom:70px;left:0;right:0;text-align:center}
+.foot .a{font-size:34px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.foot .b{font-size:22px;letter-spacing:5px;font-weight:600;color:#f1c878;margin-top:16px}
+/* out: scene on top, fading to black */
+.out .sc{height:1050px;bottom:auto}
+.out .fade{position:absolute;left:0;right:0;top:640px;height:420px;background:linear-gradient(to bottom,rgba(0,0,0,0),#000)}
+.moon{position:absolute;top:1080px;left:0;right:0;text-align:center;font-size:64px}
+.lo{position:absolute;top:1170px;left:0;right:0;text-align:center;font-size:60px;font-weight:700;letter-spacing:4px}
+.lo2{position:absolute;top:1262px;left:0;right:0;text-align:center;font-size:30px;color:#cfc2ad}
+.brand{position:absolute;bottom:54px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:5px;font-weight:600;color:#f1c878}
+/* quote */
+.quote .sc{filter:brightness(.62)}
+.q{position:absolute;top:50%;left:80px;right:80px;transform:translateY(-55%);text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:84px;line-height:1.12;text-shadow:0 4px 30px rgba(0,0,0,.9)}
+.qs{margin-top:40px;font-family:Montserrat,sans-serif;font-style:normal;font-size:30px;letter-spacing:5px;color:#f1c878;font-weight:600}
+</style></head><body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search), v=q.get('v'), img=q.get('img'), x=q.get('x')||'50';
+const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const sc=`<div class="sc" style="background-image:url('${img}');background-position:${x}% 50%"></div>`;
+let h='';
+if(v==='scene') h=sc+`<div class="topshade"></div><div class="botshade"></div>
+<div class="title"><h1>${esc(q.get('title'))}</h1><div class="sub">${esc(q.get('sub'))}</div></div>
+<div class="foot"><div class="a">8 hours · black screen after 5 minutes</div><div class="b">LIGHTS OUT IN FIVE</div></div>`;
+if(v==='out'){document.body.className='out';h=sc+`<div class="topshade"></div><div class="fade"></div>
+<div class="title"><h1>${esc(q.get('title'))}</h1><div class="sub">${esc(q.get('sub'))}</div></div>
+<div class="moon">🌙</div><div class="lo">LIGHTS OUT AT 5:00</div><div class="lo2">${esc(q.get('after'))}</div>
+<div class="brand">LIGHTS OUT IN FIVE · YOUTUBE</div>`;}
+if(v==='quote'){document.body.className='quote';h=sc+`<div class="q">${esc(q.get('quote'))}<div class="qs">${esc(q.get('sub'))}</div></div>
+<div class="brand">LIGHTS OUT IN FIVE · 8 HOURS · BLACK SCREEN</div>`;}
+document.getElementById('root').innerHTML=h;
+</script></body></html>
